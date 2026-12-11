@@ -2,127 +2,194 @@
 <html lang="no">
 <head>
   <meta charset="UTF-8">
-  <title>Øving</title>
+  <title>Øving - Vice City Edition</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     @font-face {
       font-family: 'GtaFont';
       src: url('fonts/GTA.otf') format('opentype');
     }
 
+    :root {
+      --vice-pink: #ff2a85;
+      --vice-cyan: #00f3ff;
+      --vice-orange: #ff7b00;
+      --vice-purple: #2b0938;
+    }
+
     body {
-      height: 250vh;
+      height: 600vh; /* Slightly tighter scroll for snappier feel */
       margin: 0;
-      background-color: #111;
+      background: linear-gradient(180deg, #120428 0%, #3b0d54 35%, #b82963 70%, #ff7b00 100%);
+      background-attachment: fixed;
       color: white;
       overflow-x: hidden;
+      font-family: 'GtaFont', 'Anton', sans-serif;
+    }
+
+    /* Retro Sunset Sun */
+    .vice-sun {
+      position: fixed;
+      bottom: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffe600 0%, #ff5e00 50%, #ff007f 100%);
+      box-shadow: 0 0 80px rgba(255, 42, 133, 0.8);
+      z-index: 1;
+      transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+    }
+
+    /* Subtle CRT / VHS Scanline Overlay */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Palm Silhouettes at the bottom */
+    .horizon {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      height: 18vh;
+      background: #0d021a;
+      z-index: 2;
+      box-shadow: 0 -10px 40px rgba(13, 2, 26, 0.9);
     }
 
     .container {
       position: fixed;
-      top: 50%;
+      top: 48%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 100%;
       text-align: center;
+      z-index: 5;
     }
 
     .Gta-font {
-      font-family: 'GtaFont', sans-serif;
-      font-size: 4rem;
+      font-family: 'GtaFont', 'Anton', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      letter-spacing: 3px;
+      margin: 0;
+      text-transform: uppercase;
+      color: #ffffff;
+      /* Iconic Vice City Neon & Hard Drop Shadow */
+      text-shadow: 
+        4px 4px 0px #120428,
+        -2px -2px 0px var(--vice-cyan),
+        0 0 25px var(--vice-pink),
+        0 0 50px var(--vice-pink);
     }
 
-    .bokstav-wrapper {
-      position: relative;
-      display: inline-block;
+    .subtitle {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      color: var(--vice-cyan);
+      text-shadow: 0 0 15px var(--vice-cyan), 2px 2px 0px #120428;
+      margin-top: -10px;
+      letter-spacing: 4px;
+      transition: opacity 0.2s, transform 0.2s;
     }
 
-    .bokstav {
-      position: relative;
+    .letter {
       display: inline-block;
       will-change: transform, opacity;
-      z-index: 2;
-      text-shadow: 0 0 10px rgba(255, 100, 200, 0.8);
     }
 
-    .bokstav-trail {
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: inline-block;
-      will-change: transform, opacity;
-      pointer-events: none;
-      z-index: 1;
-      color: #ff4da6;
-      text-shadow: 0 0 20px #ff4da6, 0 0 40px #ff007f;
-      filter: blur(4px);
+    .scroll-hint {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      z-index: 6;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
     }
   </style>
 </head>
 <body>
 
+  <div class="scanlines"></div>
+  <div class="vice-sun" id="sun"></div>
+  <div class="horizon"></div>
+
   <div class="container">
-    <h1 class="Gta-font" id="explode-text">Skule Test</h1>
+    <h1 class="Gta-font" id="explode-text">Olai Liker Bolle</h1>
+    <div class="subtitle" id="subtitle">VICE CITY EDITION</div>
   </div>
+
+  <div class="scroll-hint" id="hint">Scroll nedover</div>
 
   <script>
     const heading = document.getElementById('explode-text');
-    const text = heading.textContent;
+    const subtitle = document.getElementById('subtitle');
+    const sun = document.getElementById('sun');
+    const hint = document.getElementById('hint');
+    
+    const text = heading.textContent.trim();
     heading.innerHTML = '';
-
-    const items = [];
-    const trailCount = 4;
+    const letters = [];
 
     for (let char of text) {
-      const wrapper = document.createElement('span');
-      wrapper.classList.add('bokstav-wrapper');
+      const span = document.createElement('span');
+      span.textContent = char === ' ' ? '\u00A0' : char;
+      span.classList.add('letter');
 
-      const displayChar = char === ' ' ? '\u00A0' : char;
+      // Assign random explosion targets + zoom scale
+      span.dataset.x = (Math.random() - 0.5) * 1000;
+      span.dataset.y = (Math.random() - 0.5) * 900;
+      span.dataset.r = (Math.random() - 0.5) * 720;
+      span.dataset.s = 1 + Math.random() * 2.5; // Letters fly toward the camera
 
-      const x = (Math.random() - 0.5) * 800;
-      const y = (Math.random() - 0.5) * 800;
-      const r = (Math.random() - 0.5) * 720;
-
-      const mainSpan = document.createElement('span');
-      mainSpan.textContent = displayChar;
-      mainSpan.classList.add('bokstav');
-      wrapper.appendChild(mainSpan);
-
-      const trails = [];
-      for (let i = 1; i <= trailCount; i++) {
-        const trailSpan = document.createElement('span');
-        trailSpan.textContent = displayChar;
-        trailSpan.classList.add('bokstav-trail');
-        wrapper.appendChild(trailSpan);
-        trails.push({ el: trailSpan, index: i });
-      }
-
-      heading.appendChild(wrapper);
-      items.push({ main: mainSpan, trails, x, y, r });
+      heading.appendChild(span);
+      letters.push(span);
     }
 
     window.addEventListener('scroll', () => {
       const maxScroll = document.body.scrollHeight - window.innerHeight;
       const progress = Math.min(window.scrollY / maxScroll, 1);
 
-      items.forEach(item => {
-        item.main.style.transform = `translate(${item.x * progress}px, ${item.y * progress}px) rotate(${item.r * progress}deg)`;
-        item.main.style.opacity = 1 - progress;
+      // Hide scroll hint immediately on scroll
+      hint.style.opacity = Math.max(0, 1 - progress * 10);
 
-        item.trails.forEach(trail => {
-          const lag = Math.max(0, progress - (trail.index * 0.04));
-          const tx = item.x * lag;
-          const ty = item.y * lag;
-          const tr = item.r * lag;
+      // Subtitle zooms and fades quickly
+      subtitle.style.transform = `scale(${1 + progress * 1.5})`;
+      subtitle.style.opacity = Math.max(0, 1 - progress * 2.5);
 
-          trail.el.style.transform = `translate(${tx}px, ${ty}px) rotate(${tr}deg)`;
-          
-          // Fade out trail smoothly (invisible at 0 scroll and at full scroll)
-          const trailOpacity = progress === 0 ? 0 : (1 - progress) * (0.5 / trail.index);
-          trail.el.style.opacity = trailOpacity;
-        });
+      // Sunset sinks slightly as you scroll
+      sun.style.transform = `translate(-50%, ${progress * 150}px) scale(${1 + progress * 0.2})`;
+
+      letters.forEach(letter => {
+        const x = letter.dataset.x * progress;
+        const y = letter.dataset.y * progress;
+        const r = letter.dataset.r * progress;
+        const s = 1 + (letter.dataset.s - 1) * progress;
+
+        letter.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`;
+        letter.style.opacity = 1 - Math.pow(progress, 1.3);
       });
     });
   </script>
-
 </body>
 </html>
