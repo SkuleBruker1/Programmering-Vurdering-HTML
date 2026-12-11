@@ -1,0 +1,1870 @@
+<!-- 
+DESSE KOMMENTARENE LIGG OGSÅ I "/GTA 6 Nettside/README.md", meir sortert å enklare og lese!
+
+
+Bruk av KI har det vore, men *før* vurderingen.
+Nokre av navnena på variablane/CSS-rule/CSS-regel vart endra av den KI-en, men eg har fiksa så mykje eg fant tilbake til korleis det var.
+Nokre av teksane (h1, h2, p osv) vart endra av KI-en med vilje, det vart fordi eg sa at den skulle gjere alt nynorsk og passande, det vart også før vurderingen.
+Eg har endra og fjerna ein del av det KI-en har endra/gjort, men mest sansylegvis er det fortsatt noko "KI lignande" du komme til å finne om du leitar.
+
+Denna nettsida var laga for GTA 6 (som no er ute), og bare *må* få ein sekser... plis? (5 går og fint egentlig, men etter det som skjedde i 8., at eg mast ein 6-er pga glatt golv, kan eg ikkje mista noko meire, dermed må eg få 6-er.. igjen)
+(godt argument?)
+
+
+
+Gode funksjonar på nettsida:
+- Custom Font
+- Responsivt design (men kan lagge på intro-art-en. Gjør i alle fall det på chromebook)
+- Insane intro
+- 
+-->
+
+<!doctype html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171318">
+  <meta name="description" content="Ei uoffisiell fanside for Grand Theft Auto VI, med videoar, skjermbilete og eit intro som leier inn i Leonida.">
+  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
+  <title>Grand Theft Auto VI — Leonida</title>
+  <style>
+    @font-face {
+      font-family: 'GTA-Font';
+      src: url('font/GTA-Font.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    .GTA-Font {
+      font-family: 'GTA-Font', Impact, sans-serif !important;
+      font-size: 16px !important;
+    }
+
+    :root {
+      color-scheme: dark;
+      --ink: #171318;
+      --ink-soft: #211b20;
+      --ink-card: #272026;
+      --paper: #f5eddf;
+      --muted: #b9aaa7;
+      --coral: #ff755e;
+      --mango: #f3ca69;
+      --lagoon: #70c4bb;
+      --line: rgba(245, 237, 223, .18);
+      --display: 'GTA-Font', Impact, Haettenschweiler, "Franklin Gothic Condensed", sans-serif;
+      --body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --wrap: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+      background: var(--ink);
+    }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--paper);
+      background:
+        radial-gradient(ellipse at 80% 12%, rgba(136, 61, 62, .12), transparent 32rem),
+        var(--ink);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    body::after {
+      position: fixed;
+      z-index: 15;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    img { display: block; max-width: 100%; }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    button { color: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--mango);
+      outline-offset: 5px;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 3000;
+      top: 12px;
+      left: 12px;
+      padding: 12px 16px;
+      transform: translateY(-160%);
+      color: var(--ink);
+      background: var(--paper);
+      font-weight: 800;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+    .wrap { width: min(var(--wrap), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--mango);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 26px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    .navbar {
+      position: fixed;
+      z-index: 100;
+      inset: 0 0 auto;
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(32px, calc((100vw - var(--wrap)) / 2));
+      border-bottom: 1px solid transparent;
+      background: linear-gradient(180deg, rgba(15, 13, 16, .78), rgba(15, 13, 16, 0));
+      transition: background .35s ease, border-color .35s ease;
+    }
+    .navbar.scrolled, .navbar.menu-open {
+      border-color: rgba(245, 237, 223, .12);
+      background: rgba(23, 19, 24, .94);
+      backdrop-filter: blur(16px);
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid rgba(243, 202, 105, .75);
+      border-radius: 50%;
+      color: var(--mango);
+      font-family: var(--display);
+      font-size: 16px;
+      letter-spacing: -.04em;
+      transform: rotate(-9deg);
+    }
+    .brand-word {
+      font-family: var(--display);
+      font-size: 23px;
+      letter-spacing: .09em;
+      line-height: 1;
+    }
+    .brand-word span { color: var(--coral); }
+    .nav-linker {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.4vw, 36px);
+    }
+
+    .nav-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(243, 202, 105, .35);
+      background: rgba(23, 19, 24, .65);
+      color: var(--mango);
+      font-family: var(--display);
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .nav-timer span {
+      color: var(--paper);
+      font-family: var(--body);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    @media (max-width: 960px) {
+      .nav-timer span { display: none; }
+    }
+    @media (max-width: 560px) {
+      .nav-timer {
+        padding: 6px 8px;
+        font-size: 11px;
+      }
+    }
+
+    .nav-linker a {
+      position: relative;
+      padding-block: 12px;
+      color: rgba(245, 237, 223, .82);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .nav-linker a:not(.nav-cta)::after {
+      position: absolute;
+      right: 0;
+      bottom: 5px;
+      left: 0;
+      height: 1.5px;
+      content: "";
+      background: var(--coral);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+    .nav-linker a:hover { color: var(--paper); }
+    .nav-linker a:hover::after { transform: scaleX(1); }
+    .nav-linker .nav-cta {
+      padding: 12px 17px;
+      border: 1px solid rgba(245, 237, 223, .48);
+      color: var(--paper);
+      transition: border-color .2s ease, background .2s ease, color .2s ease;
+    }
+    .nav-linker .nav-cta:hover {
+      border-color: var(--mango);
+      color: var(--ink);
+      background: var(--mango);
+    }
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 11px;
+      border: 1px solid var(--line);
+      background: rgba(23, 19, 24, .5);
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      display: block;
+      height: 1px;
+      margin: 5px 0;
+      background: var(--paper);
+      transition: transform .2s ease;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: min(900px, 100svh);
+      min-height: max(700px, 100svh);
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: #352222;
+    }
+    .hero-art {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 54%;
+      animation: horizon-arrive 1.4s cubic-bezier(.2, .75, .22, 1) both;
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(19, 14, 17, .89) 0%, rgba(19, 14, 17, .63) 34%, rgba(19, 14, 17, .05) 76%),
+        linear-gradient(0deg, var(--ink) 0%, rgba(23, 19, 24, .08) 24%, rgba(23, 19, 24, .12) 70%, rgba(23, 19, 24, .45) 100%);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: 17%;
+      left: 0;
+      width: 4px;
+      height: 48%;
+      content: "";
+      background: linear-gradient(transparent, var(--coral), transparent);
+      opacity: .85;
+    }
+    .hero.image-missing {
+      background:
+        radial-gradient(ellipse at 76% 38%, rgba(236, 137, 102, .45), transparent 35%),
+        linear-gradient(125deg, #382129, #755044 58%, #1d292b);
+    }
+    .hero-inner {
+      width: min(var(--wrap), calc(100% - 64px));
+      margin: 0 auto;
+      padding-top: 72px;
+      animation: hero-copy-in 1s .12s cubic-bezier(.2, .75, .22, 1) both;
+    }
+    .hero-copy { max-width: 760px; }
+    .hero .eyebrow { color: var(--mango); margin-bottom: 24px; }
+    .fiction-tag {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 5px 8px;
+      border: 1px solid rgba(245, 237, 223, .35);
+      color: rgba(245, 237, 223, .76);
+      font-size: 8px;
+      letter-spacing: .15em;
+      vertical-align: 2px;
+    }
+    .hero h1 {
+      margin: 0 0 18px -.06em;
+      font-family: var(--display);
+      font-size: clamp(82px, 14vw, 176px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .75;
+      text-transform: uppercase;
+      text-shadow: 0 8px 45px rgba(22, 12, 13, .28);
+    }
+    .hero h1 span {
+      display: inline-block;
+      margin-left: .06em;
+      color: var(--mango);
+      font-size: .62em;
+      letter-spacing: -.03em;
+      vertical-align: .1em;
+      transform: rotate(-8deg);
+    }
+    .hero-place {
+      margin: 23px 0 30px;
+      color: rgba(245, 237, 223, .86);
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.5vw, 29px);
+      font-style: italic;
+      letter-spacing: .01em;
+    }
+    .release-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      color: var(--paper);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .release-line::before {
+      width: 31px;
+      height: 1px;
+      content: "";
+      background: var(--coral);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { color: var(--ink); background: var(--mango); }
+    .button-primary:hover { background: var(--paper); }
+    .button-primary .play-icon {
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 7px solid currentColor;
+    }
+    .button-ghost {
+      border-color: rgba(245, 237, 223, .54);
+      color: var(--paper);
+      background: rgba(23, 19, 24, .2);
+    }
+    .button-ghost:hover { border-color: var(--paper); background: rgba(245, 237, 223, .12); }
+    .hero-index {
+      position: absolute;
+      right: max(32px, calc((100vw - var(--wrap)) / 2));
+      bottom: 77px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: rgba(245, 237, 223, .82);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .hero-index::before { width: 40px; height: 1px; content: ""; background: var(--mango); }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 0;
+      left: max(32px, calc((100vw - var(--wrap)) / 2));
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 34px;
+      color: rgba(245, 237, 223, .68);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .scroll-indicator span {
+      width: 38px;
+      height: 1px;
+      background: var(--coral);
+      transform-origin: left;
+      animation: line-pulse 2.4s ease-in-out infinite;
+    }
+
+    .section { padding: clamp(86px, 11vw, 148px) 0; }
+    .story-section { position: relative; }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .85fr;
+      align-items: center;
+      gap: clamp(48px, 9vw, 140px);
+    }
+    .story-copy { max-width: 630px; }
+    .story-copy .eyebrow, .section-header .eyebrow { margin-bottom: 22px; }
+    .story-heading {
+      max-width: 670px;
+      margin: 0 0 25px;
+      font-family: var(--display);
+      font-size: clamp(48px, 7.5vw, 90px);
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: .92;
+      text-transform: uppercase;
+    }
+    .story-school-label {
+      display: block;
+      margin-bottom: 13px;
+      color: var(--coral);
+      font-size: clamp(12px, 1.2vw, 16px) !important;
+      letter-spacing: .18em;
+    }
+    .story-heading em {
+      color: #E498D4;
+      font-family: var(--serif);
+      font-size: .68em;
+      font-weight: 400;
+      letter-spacing: -.04em;
+      text-transform: none;
+    }
+    .story-text {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.4vw, 17px);
+      line-height: 1.9;
+    }
+    .story-footnote {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      color: rgba(245, 237, 223, .55);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .story-footnote::before { width: 22px; height: 1px; content: ""; background: var(--lagoon); }
+    .story-card {
+      position: relative;
+      min-height: 310px;
+      padding: clamp(28px, 4.5vw, 54px);
+      border: 1px solid rgba(245, 237, 223, .15);
+      background:
+        linear-gradient(135deg, rgba(255, 117, 94, .09), transparent 45%),
+        var(--ink-soft);
+      box-shadow: 18px 18px 0 rgba(112, 196, 187, .07);
+    }
+    .story-card::before {
+      position: absolute;
+      top: -1px;
+      left: 36px;
+      width: 55px;
+      height: 3px;
+      content: "";
+      background: var(--coral);
+    }
+    .quote-mark {
+      display: block;
+      margin-bottom: 20px;
+      color: var(--coral);
+      font-family: var(--serif);
+      font-size: 72px;
+      line-height: .6;
+    }
+    .quote-text {
+      margin: 0 0 28px;
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 38px);
+      font-style: italic;
+      line-height: 1.3;
+    }
+    .quote-author {
+      color: var(--lagoon);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .quote-stamp {
+      position: absolute;
+      right: 23px;
+      bottom: 21px;
+      color: rgba(245, 237, 223, .25);
+      font-size: 8px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      transform: rotate(-90deg) translateX(100%);
+      transform-origin: right;
+    }
+
+    .media-section {
+      position: relative;
+      padding-block: clamp(82px, 10vw, 130px);
+      background: #201a20;
+    }
+    .media-section::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, rgba(243, 202, 105, .45), transparent);
+    }
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(44px, 6vw, 72px);
+      font-weight: 400;
+      letter-spacing: -.015em;
+      line-height: .9;
+      text-transform: uppercase;
+    }
+    .section-aside {
+      max-width: 250px;
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .trailer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .media-card {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid rgba(245, 237, 223, .13);
+      text-align: left;
+      background: var(--ink-card);
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.2, .75, .22, 1), border-color .25s ease;
+    }
+    .media-card:hover { border-color: rgba(243, 202, 105, .68); transform: translateY(-7px); }
+    .media-thumb {
+      position: relative;
+      display: grid;
+      height: clamp(170px, 21vw, 250px);
+      overflow: hidden;
+      place-items: center;
+      background: #483036;
+      isolation: isolate;
+    }
+    .media-thumb::before, .shot-image::before {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(0deg, rgba(18, 13, 17, .8), transparent 65%), rgba(42, 22, 28, .1);
+    }
+    .media-thumb img, .shot-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s cubic-bezier(.2, .75, .22, 1), filter .4s ease;
+    }
+    .media-card:hover .media-thumb img { transform: scale(1.06); filter: saturate(1.16); }
+    .thumb-one img { object-position: 70% 43%; }
+    .thumb-two img { object-position: 85% 76%; filter: saturate(1.35) hue-rotate(-14deg); }
+    .thumb-three img { object-position: 34% 75%; filter: saturate(.8) hue-rotate(18deg); }
+    .thumb-one::after, .thumb-two::after, .thumb-three::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+    .thumb-one::after { background: linear-gradient(120deg, rgba(239, 109, 96, .35), transparent 58%); }
+    .thumb-two::after { background: linear-gradient(120deg, rgba(244, 195, 91, .3), transparent 65%); }
+    .thumb-three::after { background: linear-gradient(120deg, rgba(79, 160, 161, .28), transparent 60%); }
+    .play-circle {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border: 1px solid rgba(245, 237, 223, .85);
+      border-radius: 50%;
+      color: var(--paper);
+      background: rgba(23, 19, 24, .4);
+      backdrop-filter: blur(8px);
+      transition: color .25s ease, background .25s ease, transform .25s ease;
+    }
+    .play-circle::after {
+      width: 0;
+      height: 0;
+      margin-left: 4px;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-left: 9px solid currentColor;
+      content: "";
+    }
+    .media-card:hover .play-circle {
+      color: var(--ink);
+      background: var(--mango);
+      transform: scale(1.08);
+    }
+    .thumb-index {
+      position: absolute;
+      z-index: 2;
+      top: 15px;
+      left: 16px;
+      color: rgba(245, 237, 223, .8);
+      font-family: var(--display);
+      font-size: 12px;
+      letter-spacing: .15em;
+    }
+    .media-info { padding: 20px 21px 22px; }
+    .media-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .media-tag {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--mango);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .media-title-row h3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0;
+      font-family: var(--display);
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+    }
+    .media-title-row > span {
+      color: var(--coral);
+      font-family: var(--body);
+      font-size: 16px;
+      transition: transform .25s ease;
+    }
+    .media-card:hover .media-title-row > span { transform: translate(3px, -3px); }
+
+    .gallery-section { padding-bottom: clamp(94px, 12vw, 156px); }
+    .gallery-heading { margin-bottom: 42px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .shot {
+      position: relative;
+      min-width: 0;
+      height: clamp(220px, 28vw, 350px);
+      overflow: hidden;
+      border: 1px solid rgba(245, 237, 223, .15);
+      background: #3a292a;
+      text-align: left;
+      cursor: pointer;
+      isolation: isolate;
+    }
+    .shot-wide { grid-column: span 7; }
+    .shot-narrow { grid-column: span 5; }
+    .shot-half { grid-column: span 6; height: clamp(210px, 23vw, 290px); }
+    .shot-image { position: absolute; inset: 0; }
+    .shot-image img { filter: saturate(.92); }
+    .shot:hover .shot-image img { transform: scale(1.055); filter: saturate(1.18); }
+    .shot-ocean img { object-position: 72% 35%; }
+    .shot-mango img { object-position: 94% 3%; filter: saturate(1.5) hue-rotate(-12deg); }
+    .shot-harbor img { object-position: 84% 76%; filter: saturate(1.2) hue-rotate(12deg); }
+    .shot-safehouse img { object-position: 18% 73%; filter: saturate(.8) sepia(.14); }
+    .shot::after {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      content: "";
+      background: linear-gradient(0deg, rgba(18, 13, 17, .9) 0%, rgba(18, 13, 17, .18) 48%, transparent 100%);
+      pointer-events: none;
+    }
+    .shot-label {
+      position: absolute;
+      z-index: 3;
+      top: 17px;
+      right: 17px;
+      padding: 7px 9px;
+      border: 1px solid rgba(245, 237, 223, .45);
+      color: var(--paper);
+      background: rgba(23, 19, 24, .26);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .shot-caption {
+      position: absolute;
+      z-index: 3;
+      right: 24px;
+      bottom: 21px;
+      left: 24px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 15px;
+    }
+    .shot-caption h3 {
+      margin: 0 0 5px;
+      font-family: var(--display);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 400;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+    }
+    .shot-caption p {
+      margin: 0;
+      color: rgba(245, 237, 223, .75);
+      font-size: 10px;
+      letter-spacing: .06em;
+    }
+    .shot-open {
+      display: grid;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(245, 237, 223, .55);
+      border-radius: 50%;
+      font-size: 17px;
+      transition: color .2s ease, background .2s ease;
+    }
+    .shot:hover .shot-open { color: var(--ink); background: var(--mango); }
+
+    .platform-section {
+      position: relative;
+      padding: clamp(70px, 9vw, 112px) 0;
+      overflow: hidden;
+      background: #26201f;
+    }
+    .platform-section::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 42%;
+      height: 100%;
+      content: "";
+      background: linear-gradient(120deg, transparent, rgba(255, 117, 94, .06));
+      pointer-events: none;
+    }
+    .platform-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      gap: 50px;
+    }
+    .platform-title {
+      max-width: 570px;
+      margin: 20px 0 0;
+      font-family: var(--display);
+      font-size: clamp(52px, 7vw, 82px);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: .92;
+      text-transform: uppercase;
+    }
+    .platform-note {
+      max-width: 450px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .platform-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-bottom: 7px;
+    }
+    .platform-chip {
+      min-width: 160px;
+      padding: 18px 20px;
+      border: 1px solid rgba(245, 237, 223, .25);
+      color: var(--paper);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .platform-chip span {
+      display: block;
+      margin-top: 6px;
+      color: var(--coral);
+      font-size: 8px;
+      letter-spacing: .2em;
+    }
+
+    footer { padding: 52px 0 25px; background: var(--ink); }
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-brand {
+      font-family: var(--display);
+      font-size: 31px;
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    .footer-brand span { color: var(--coral); }
+    .footer-date {
+      color: var(--mango);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    .footer-bottom {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 30px;
+      padding-top: 22px;
+    }
+    .plis, .L-tekst {
+      max-width: 570px;
+      margin: 0;
+      color: rgba(185, 170, 167, .72);
+      font-size: 10px;
+      line-height: 1.75;
+    }
+    .L-tekst { text-align: right; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .75s cubic-bezier(.2, .75, .22, 1), transform .75s cubic-bezier(.2, .75, .22, 1);
+    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-delay { transition-delay: .12s; }
+
+    .lightbox {
+      width: min(840px, calc(100% - 28px));
+      max-width: none;
+      max-height: min(92svh, 900px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid rgba(245, 237, 223, .28);
+      color: var(--paper);
+      background: #211b20;
+      box-shadow: 0 28px 110px rgba(0, 0, 0, .65);
+    }
+    .lightbox::backdrop { background: rgba(10, 8, 10, .84); backdrop-filter: blur(10px); }
+    .lightbox[open] { animation: dialog-in .24s ease-out both; }
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dialog-kicker {
+      color: var(--mango);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .lightbox-close {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      place-items: center;
+      border: 1px solid rgba(245, 237, 223, .28);
+      color: var(--paper);
+      background: transparent;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .lightbox-close:hover { color: var(--ink); background: var(--mango); }
+    .dialog-art {
+      position: relative;
+      display: grid;
+      min-height: clamp(200px, 37vw, 370px);
+      overflow: hidden;
+      place-items: center;
+      background: linear-gradient(120deg, #51323b, #98714c);
+      isolation: isolate;
+    }
+    .dialog-art[hidden] { display: none !important; }
+    .dialog-art img {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% 48%;
+      filter: saturate(.86);
+    }
+    .dialog-art::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(0deg, rgba(15, 11, 13, .72), rgba(15, 11, 13, .17));
+    }
+    .dialog-art[data-kind="trailer"] {
+      background: radial-gradient(ellipse at center, rgba(54, 36, 42, .2), rgba(16, 12, 14, .8)), #38232a;
+    }
+    .dialog-art[data-kind="trailer"] img { opacity: .5; }
+    .dialog-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050507;
+    }
+    .dialog-player[hidden] { display: none !important; }
+    .dialog-player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .dialog-fallback {
+      display: inline-flex;
+      margin-top: 18px;
+      color: var(--mango);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-transform: uppercase;
+    }
+    .dialog-fallback[hidden] { display: none !important; }
+    .transmission-mark {
+      position: relative;
+      max-width: 82%;
+      padding: 22px 26px;
+      border: 1px solid rgba(245, 237, 223, .55);
+      color: var(--paper);
+      background: rgba(20, 15, 18, .5);
+      font-family: var(--display);
+      font-size: clamp(22px, 5vw, 36px);
+      letter-spacing: .1em;
+      line-height: 1.1;
+      text-align: center;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .transmission-mark small {
+      display: block;
+      margin-top: 10px;
+      color: var(--mango);
+      font-family: var(--body);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .18em;
+    }
+    .dialog-copy { padding: 27px clamp(22px, 5vw, 42px) 34px; }
+    .dialog-copy h2 {
+      margin: 0 0 10px;
+      font-family: var(--display);
+      font-size: clamp(31px, 5vw, 45px);
+      font-weight: 400;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+    }
+    .dialog-copy p {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    @keyframes hero-copy-in {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes horizon-arrive {
+      from { opacity: .5; transform: scale(1.035); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes line-pulse {
+      0%, 100% { transform: scaleX(.7); opacity: .6; }
+      50% { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes dialog-in {
+      from { opacity: 0; transform: translateY(12px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 800px) {
+      .navbar { min-height: 70px; padding-inline: 24px; }
+      .menu-toggle { display: block; }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+      .nav-linker {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: flex;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 24px 22px;
+        border-bottom: 1px solid rgba(245, 237, 223, .14);
+        background: rgba(23, 19, 24, .97);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity .2s ease, transform .2s ease;
+      }
+      .nav-linker.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .nav-linker a { padding: 15px 4px; }
+      .nav-linker .nav-cta { margin-top: 8px; text-align: center; }
+      .hero { min-height: max(670px, 100svh); }
+      .hero-inner { width: calc(100% - 48px); }
+      .hero::before {
+        background:
+          linear-gradient(90deg, rgba(19, 14, 17, .81), rgba(19, 14, 17, .24) 100%),
+          linear-gradient(0deg, var(--ink) 0%, rgba(23, 19, 24, .09) 43%, rgba(23, 19, 24, .32) 100%);
+      }
+      .hero-art { object-position: 59% center; }
+      .hero-index { right: 24px; bottom: 80px; }
+      .scroll-indicator { left: 24px; }
+      .story-grid { grid-template-columns: 1fr; gap: 48px; }
+      .story-copy { max-width: 680px; }
+      .story-card { max-width: 620px; }
+      .trailer-grid { grid-template-columns: 1fr 1fr; }
+      .media-card:last-child { grid-column: span 2; }
+      .media-card:last-child .media-thumb { height: 230px; }
+      .platform-layout { grid-template-columns: 1fr; gap: 35px; }
+      .platform-list { justify-content: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 40px); }
+      .navbar { padding-inline: 20px; }
+      .hero { min-height: max(680px, 100svh); align-items: flex-end; padding-bottom: 128px; }
+      .hero-inner { width: calc(100% - 40px); padding-top: 100px; }
+      .hero-art { object-position: 62% center; }
+      .hero::before {
+        background:
+          linear-gradient(0deg, rgba(19, 14, 17, .95) 0%, rgba(19, 14, 17, .7) 38%, rgba(19, 14, 17, .08) 100%),
+          linear-gradient(90deg, rgba(19, 14, 17, .15), rgba(19, 14, 17, .05));
+      }
+      .hero h1 { font-size: clamp(70px, 19vw, 105px); }
+      .hero .eyebrow { gap: 8px; font-size: 8px; letter-spacing: .15em; }
+      .fiction-tag { margin-left: 4px; font-size: 7px; }
+      .hero-place { margin: 18px 0 23px; }
+      .release-line { font-size: 9px; }
+      .hero-actions { gap: 9px; }
+      .button { min-height: 48px; padding-inline: 15px; font-size: 9px; }
+      .hero-index { right: 20px; bottom: 42px; font-size: 8px; }
+      .scroll-indicator { bottom: 0; left: 20px; padding-bottom: 39px; font-size: 8px; }
+      .section { padding-block: 82px; }
+      .story-heading { font-size: clamp(47px, 15vw, 69px); }
+      .story-text { font-size: 14px; }
+      .story-card { min-height: 285px; padding: 30px 26px; }
+      .quote-text { font-size: 28px; }
+      .quote-stamp { right: 14px; }
+      .media-section { padding-block: 78px; }
+      .section-header { display: block; margin-bottom: 28px; }
+      .section-aside { margin-top: 15px; }
+      .trailer-grid { grid-template-columns: 1fr; gap: 13px; }
+      .media-card:last-child { grid-column: auto; }
+      .media-card:last-child .media-thumb, .media-thumb { height: 215px; }
+      .media-info { padding: 17px 18px 19px; }
+      .media-info h3 { font-size: 25px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .shot-wide, .shot-narrow, .shot-half { grid-column: span 2; }
+      .shot, .shot-half { height: 250px; }
+      .shot:nth-child(2), .shot:nth-child(3) { grid-column: span 1; height: 230px; }
+      .shot-caption { right: 14px; bottom: 15px; left: 14px; gap: 8px; }
+      .shot-caption h3 { font-size: 22px; }
+      .shot-caption p { font-size: 9px; }
+      .shot-open { width: 30px; height: 30px; flex-basis: 30px; }
+      .shot-label { top: 12px; right: 12px; font-size: 7px; }
+      .plis { font-size: 12px; }
+      .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+      .footer-date, .L-tekst { text-align: left; }
+      .footer-bottom { gap: 14px; }
+      .lightbox-top { padding: 14px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    .intro-track {
+      position: relative;
+      height: 270vh;
+      min-height: 1500px;
+      background: #08080d;
+    }
+    .intro-stage {
+      position: sticky;
+      top: 0;
+      z-index: 110;
+      display: grid;
+      height: 100vh;
+      height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+      place-items: center;
+      isolation: isolate;
+      background: #08080d;
+    }
+    .intro-art {
+      position: absolute;
+      inset: 0;
+      --art: url("assets/No-VI.jpg");
+      background-color: black;
+      background-position: center;
+      background-size: cover;
+      transform: scale(1);
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .intro-art2 {
+      position: absolute;
+      inset: 0;
+      --art2: url("assets/GTA-6-Logo.jpg");
+      background-color: black;
+      background-image:
+        linear-gradient(180deg, rgba(8, 8, 13, .06) 0%, rgba(8, 8, 13, .08) 48%, rgba(8, 8, 13, .72) 100%),
+        var(--art2);
+      background-position: center;
+      background-size: cover;
+      transform: scale(1);
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .intro-solid, .intro-piece {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(180deg, rgba(8, 8, 13, .06) 0%, rgba(8, 8, 13, .08) 48%, rgba(8, 8, 13, .72) 100%),
+        var(--art);
+      background-position: center;
+      background-size: cover;
+    }
+    .intro-solid {
+      opacity: 0;
+      transition: opacity .9s ease-out;
+    }
+    .intro-solid.on { opacity: 1; }
+    .intro-shards { position: absolute; inset: 0; }
+    .intro-piece { opacity: 0; will-change: transform, opacity; }
+    .intro-vignette {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 45%, transparent 18%, rgba(7, 7, 12, .2) 66%, rgba(7, 7, 12, .75) 100%),
+        linear-gradient(0deg, rgba(7, 7, 12, .62), transparent 42%, rgba(7, 7, 12, .22));
+    }
+    .intro-logo-wrap {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      width: min(88vw, 760px);
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 16px;
+      filter: drop-shadow(0 12px 34px rgba(0, 0, 0, .66));
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+
+    .gta-logo-reveal {
+      position: relative;
+      width: min(76vw, 560px);
+      overflow: hidden;
+      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+      animation: logo-wipe-down 1.1s cubic-bezier(.22, 1, .36, 1) 2.35s forwards;
+    }
+
+    .gta-logo-reveal img {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: screen;
+    }
+
+    .gta-logo-flash {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -15%;
+      height: 22%;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(255, 248, 230, 0.85) 50%,
+        rgba(255, 117, 94, 0.6) 80%,
+        transparent 100%
+      );
+      filter: blur(8px);
+      mix-blend-mode: plus-lighter;
+      pointer-events: none;
+      opacity: 0;
+      animation: logo-flash-sweep 1.1s cubic-bezier(.22, 1, .36, 1) 2.35s forwards;
+    }
+
+    @keyframes logo-wipe-down {
+      0% {
+        clip-path: inset(0 0 100% 0);
+        opacity: 1;
+        filter: brightness(1.8);
+      }
+      70% {
+        filter: brightness(1.3);
+      }
+      100% {
+        clip-path: inset(0 0 0% 0);
+        opacity: 1;
+        filter: brightness(1);
+      }
+    }
+
+    @keyframes logo-flash-sweep {
+      0% {
+        top: -15%;
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        top: 105%;
+        opacity: 0;
+      }
+    }
+
+    .intro-wordmark {
+      position: relative;
+      z-index: 2;
+      color: #fffdf6;
+      font-family: 'GTA-Font', Impact, sans-serif;
+      font-size: clamp(22px, 4.7vw, 48px);
+      letter-spacing: .045em;
+      line-height: .78;
+      text-align: center;
+      text-shadow: 3px 4px 0 #171318, -1px -1px 0 #171318, 0 0 18px rgba(255, 247, 226, .44);
+      text-transform: uppercase;
+      transform: translateY(18px);
+      opacity: 0;
+      animation: intro-wordmark-in .8s cubic-bezier(.16, 1, .3, 1) 1.55s forwards;
+    }
+    .intro-vi {
+      display: block;
+      width: min(70vw, 510px);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 0 19px rgba(255, 157, 190, .32));
+    }
+    .intro-vi-fill {
+      fill: url(#intro-sunset);
+      opacity: 0;
+      animation: intro-fill .9s ease-out 1.65s forwards;
+    }
+    .intro-vi-outline {
+      fill: none;
+      stroke: #fff8ee;
+      stroke-width: 4.5;
+      stroke-linejoin: round;
+      stroke-dasharray: 1500;
+      stroke-dashoffset: 1500;
+      filter: drop-shadow(0 0 8px rgba(255, 248, 230, .85));
+      animation: intro-outline 1.35s cubic-bezier(.25, 1, .5, 1) 1.1s forwards;
+    }
+    .intro-scroll {
+      position: absolute;
+      z-index: 5;
+      bottom: 28px;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255, 250, 239, .82);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-align: center;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .intro-scroll::before, .intro-scroll::after {
+      width: clamp(18px, 4vw, 42px);
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, var(--mango));
+    }
+    .intro-scroll::after { transform: rotate(180deg); }
+    .intro-scroll span { color: var(--mango); animation: intro-prompt 1.6s ease-in-out infinite; }
+    .intro-skip {
+      position: absolute;
+      z-index: 6;
+      top: 22px;
+      right: max(18px, calc((100vw - 1240px) / 2));
+      padding: 10px 13px;
+      border: 1px solid rgba(255, 249, 237, .45);
+      color: rgba(255, 249, 237, .9);
+      background: rgba(8, 8, 13, .38);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-decoration: none;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+    .intro-skip:hover { color: #171318; background: var(--mango); }
+    @keyframes intro-outline { to { stroke-dashoffset: 0; } }
+    @keyframes intro-fill { to { opacity: 1; } }
+    @keyframes intro-wordmark-in { to { opacity: 1; transform: translateY(0); } }
+    @keyframes intro-prompt { 0%, 100% { opacity: .55; transform: translateY(0); } 50% { opacity: 1; transform: translateY(4px); } }
+    @media (max-width: 560px) {
+      .intro-track { min-height: 1320px; }
+      .intro-scroll { bottom: 22px; gap: 7px; font-size: 8px; letter-spacing: .15em; }
+      .intro-skip { top: 14px; right: 14px; font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro-piece { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .intro-solid { opacity: 1; }
+      .intro-vi-fill, .intro-vi-outline, .intro-wordmark, .intro-scroll span { animation: none !important; }
+      .intro-vi-fill, .intro-wordmark { opacity: 1; }
+      .intro-vi-outline { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hopp til hovudinnhaldet</a>
+  <section class="intro-track" id="intro-track" aria-labelledby="intro-accessible-title">
+    <h1 class="sr-only" id="intro-accessible-title">Grand Theft Auto VI</h1>
+    <div class="intro-stage">
+      <div class="intro-art" id="intro-art">
+        <div class="intro-solid" id="intro-solid"></div>
+        <div class="intro-shards" id="intro-shards"></div>
+      </div>
+      <div class="intro-vignette" aria-hidden="true"></div>
+      <div id="intro-logo" class="intro-logo-wrap">
+        <div class="gta-logo-reveal">
+          <img src="assets/GTA-6-Logo.jpg" alt="Grand Theft Auto VI">
+          <div class="gta-logo-flash"></div>
+        </div>
+      </div>
+      <a class="intro-skip" href="#main">Hopp over introduksjonen</a>
+      <div class="intro-scroll"><span aria-hidden="true">↓</span> Scroll ned</div>
+    </div>
+  </section>
+  <header class="navbar" id="navbar">
+    <a class="brand-logo" href="#top" aria-label="GTA VI — back to top">
+      <span class="brand-mark" aria-hidden="true">GTA</span>
+      <span class="brand-word">GTA <span>VI</span></span>
+    </a>
+
+    <div class="nav-timer" id="gta-timer" aria-live="off">
+      <span class="GTA-Font">Lansering:</span>
+      <strong id="countdown-text">Lastar …</strong>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Opna navigasjonen" aria-expanded="false" aria-controls="nav-linker">
+      <span></span><span></span>
+    </button>
+    <nav class="nav-linker" id="nav-linker" aria-label="Hovudmeny">
+      <a href="#leonida">Leonida</a>
+      <a href="#trailers">Trailerar</a>
+      <a href="#screenshots">Skjermbilete</a>
+      <a class="nav-cta GTA-Font" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Pre-Order</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <img class="hero-art" id="hero-art" src="assets/hovud.jpg" alt="" fetchpriority="high">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Vice City, USA</p>
+          <h1 id="hero-title">GTA<span>VI</span></h1>
+          <p class="hero-place">Velkomen til Leonida.</p>
+          <p class="release-line">Kjem 19. november 2026</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#trailers"><span class="play-icon" aria-hidden="true"></span> Sjå trailerar</a>
+            <a class="button button-ghost" href="#screenshots">Utforsk skjermbileta <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-indicator" href="#leonida"><span aria-hidden="true"></span> Utforsk Leonida</a>
+    </section>
+
+    <section class="section story-section" id="leonida">
+      <div class="wrap story-grid">
+        <div class="story-copy reveal">
+          <span class="eyebrow">Ei framtid av Leonida, ikkje Los Santos.</span>
+          <h2 class="story-heading"><span class="GTA-Font story-school-label">*FOR SKULE*</span> Velkomen til <em>Leonida.</em></h2>
+          <p class="GTA-Font">Frå Grand Theft Auto V til Grand Theft Auto VI har me samla mange minne. No ventar ei heilt ny verd, med Jason og Lucia i sentrum av ei historie der ein enkel jobb går gale.</p>
+          <p class="story-footnote">Eit nytt kapittel byrjar 19. november</p>
+        </div>
+        <aside class="story-card reveal reveal-delay" aria-label="Ei melding frå Leonida">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p class="eyebrow">Avlytta melding</p>
+          <blockquote class="quote-text">«Eg trur at Yuri likar mango.»</blockquote>
+          <p class="quote-author">— Programmerings-Yuri</p>
+          <span class="quote-stamp" aria-hidden="true">Hemleg informasjon</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="media-section" id="trailers">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">Offisielle videoar</span>
+            <h2 class="section-title">Trailerar</h2>
+          </div>
+          <p class="section-aside">Frå den første traileren til den nyaste lanseringsvideoen — sjå dei offisielle videoane frå Rockstar Games.</p>
+        </div>
+        <div class="trailer-grid">
+          <button class="media-card reveal" type="button" data-kind="trailer" data-title="Launch Trailer" data-video="rz1B4B2yBZY" data-watch-url="https://www.rockstargames.com/VI/launch-trailer" data-description="Den offisielle lanseringstraileren frå Rockstar Games. Publisert 15. oktober 2026 · 1 minutt og 29 sekund.">
+            <span class="media-thumb thumb-two">
+              <img src="assets/Launch-Trailer.jpg" alt="" loading="lazy">
+              <span class="thumb-index">15. OKT / 2026</span>
+              <span class="play-circle" aria-hidden="true"></span>
+            </span>
+            <div class="media-info">
+              <span class="media-tag">Nyaste video</span>
+              <div class="media-title-row"><h3>Launch Trailer</h3><span aria-hidden="true">↗</span></div>
+            </div>
+          </button>
+          <button class="media-card reveal reveal-delay" type="button" data-kind="trailer" data-title="An Extended Look" data-video="tJbzMqJGH4k" data-watch-url="https://www.rockstargames.com/VI/an-extended-look" data-description="Eit utvida glimt av Grand Theft Auto VI, spela inn direkte frå PlayStation 5. Publisert 27. august 2026 · 26 minutt og 48 sekund.">
+            <span class="media-thumb thumb-one">
+              <img src="assets/extene.jpg" alt="" loading="lazy">
+              <span class="thumb-index">27. AUG / 2026</span>
+              <span class="play-circle" aria-hidden="true"></span>
+            </span>
+            <div class="media-info">
+              <span class="media-tag">Utvida vising</span>
+              <div class="media-title-row"><h3>An Extended Look</h3><span aria-hidden="true">↗</span></div>
+            </div>
+          </button>
+          <button class="media-card reveal reveal-delay" type="button" data-kind="trailer" data-title="Trailer 2" data-video="VQRLujxTm3c" data-watch-url="https://www.rockstargames.com/VI/trailer-2" data-description="Den andre offisielle traileren frå Rockstar Games. Publisert 6. mai 2025 · 2 minutt og 47 sekund.">
+            <span class="media-thumb thumb-two">
+              <img src="assets/Trailer2.jpg" alt="" loading="lazy">
+              <span class="thumb-index">6. MAI / 2025</span>
+              <span class="play-circle" aria-hidden="true"></span>
+            </span>
+            <div class="media-info">
+              <span class="media-tag">Trailer 2</span>
+              <div class="media-title-row"><h3>Trailer 2</h3><span aria-hidden="true">↗</span></div>
+            </div>
+          </button>
+          <button class="media-card reveal reveal-delay" type="button" data-kind="trailer" data-title="Trailer 1" data-video="QdBZY2fkU-0" data-watch-url="https://www.rockstargames.com/VI/trailer-1" data-description="Den første offisielle traileren frå Rockstar Games. Publisert 4. desember 2023 · 1 minutt og 31 sekund.">
+            <span class="media-thumb thumb-three">
+              <img src="assets/Trailer1.jpg" alt="" loading="lazy">
+              <span class="thumb-index">4. DES / 2023</span>
+              <span class="play-circle" aria-hidden="true"></span>
+            </span>
+            <div class="media-info">
+              <span class="media-tag">Trailer 1</span>
+              <div class="media-title-row"><h3>Trailer 1</h3><span aria-hidden="true">↗</span></div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="screenshots">
+      <div class="wrap">
+        <div class="section-header gallery-heading reveal">
+          <div>
+            <span class="eyebrow">Skjermbilete</span>
+            <h2 class="section-title">Glimt frå Leonida</h2>
+          </div>
+          <p class="section-aside">Eit glimt av Vice City og menneska som kallar Leonida heimen sin.</p>
+        </div>
+        <div class="gallery-grid">
+          <button class="shot shot-wide reveal" type="button" data-kind="screenshot" data-title="Jason Duval" data-description="Jason held seg heime i Keys-området. Kvar dag byr på eit nytt val mellom ein trygg jobb og eit farlegare liv." data-position="73% 39%">
+            <span class="shot-image shot-ocean"><img src="assets/Jason_Duval.jpg" alt="" loading="lazy"></span>
+            <span class="shot-label">Jason Duval</span>
+            <div class="shot-caption"><div><h3>Jason Duval</h3><p>Livet i Leonida</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
+          </button>
+          <button class="shot shot-narrow reveal reveal-delay" type="button" data-kind="screenshot" data-title="Eit liv i Keys" data-description="Ein roleg dag i Leonida kan endre seg på eit augneblink." data-position="90% 8%">
+            <span class="shot-image shot-mango"><img src="assets/Jason_Duval1.jpg" alt="" loading="lazy"></span>
+            <span class="shot-label">Keys-området</span>
+            <div class="shot-caption"><div><h3>Eit liv i Keys</h3><p>Jason si side av historia</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
+          </button>
+          <button class="shot shot-half reveal" type="button" data-kind="screenshot" data-title="Lucia Caminos" data-description="Lucia kjenner risikoen. No er ho fast bestemt på å ta kontroll over si eiga framtid." data-position="84% 76%">
+            <span class="shot-image shot-harbor"><img src="assets/Lucia_Caminos.jpg" alt="" loading="lazy"></span>
+            <span class="shot-label">Lucia Caminos</span>
+            <div class="shot-caption"><div><h3>Lucia Caminos</h3><p>Eit nytt kapittel</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
+          </button>
+          <button class="shot shot-half reveal reveal-delay" type="button" data-kind="screenshot" data-title="Vice City" data-description="Neonlys, palmar og ei by som aldri går heilt til ro." data-position="20% 73%">
+            <span class="shot-image shot-safehouse"><img src="assets/Vice-City.jpg" alt="" loading="lazy"></span>
+            <span class="shot-label">Vice City</span>
+            <div class="shot-caption"><div><h3>Vice City</h3><p>Solskin på overflata</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
+          </button>
+          <button class="shot shot-half reveal" type="button" data-kind="screenshot" data-title="Langs kysten" data-description="Leonida strekkjer seg frå storbygatene til opne farvatn og stille bukter." data-position="20% 73%">
+            <span class="shot-image shot-safehouse"><img src="assets/Vice_City_Boat.jpg" alt="" loading="lazy"></span>
+            <span class="shot-label">Kystlinja</span>
+            <div class="shot-caption"><div><h3>Langs kysten</h3><p>Leonida frå vassida</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
+          </button>
+          <button class="shot shot-half reveal reveal-delay" type="button" data-kind="screenshot" data-title="Jason og Lucia" data-description="To liv på kollisjonskurs. I Leonida kan eit forhold vere det einaste som held planen saman." data-position="20% 73%">
+            <span class="shot-image shot-safehouse"><img src="assets/Jason_and_Lucia.jpg" alt="" loading="lazy"></span>
+            <span class="shot-label">Jason og Lucia</span>
+            <div class="shot-caption"><div><h3>Jason og Lucia</h3><p>Saman mot resten</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="platform-section" id="platforms">
+      <div class="wrap platform-layout reveal">
+        <div>
+          <span class="eyebrow">Lanseringsdato</span>
+          <h2 class="platform-title">19. november<br>2026.</h2>
+          <p class="platform-note">Opplev Jason og Lucia sin historie i Leonida. Grand Theft Auto VI kjem til PlayStation 5 og Xbox Series X|S.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="footer-brand" href="#top">GTA <span>VI</span></a>
+        <p class="footer-date">Leonida kallar<br>19. november 2026</p>
+      </div>
+      <div class="footer-bottom">
+        <p class="plis">Plis 6-er??</p>
+        <p class="L-tekst">Ei fanside laga for Grand Theft Auto VI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="lightbox-top">
+      <span class="dialog-kicker" id="dialog-kicker">Medievising</span>
+      <button class="lightbox-close" id="modal-close" type="button" aria-label="Lukk visinga">×</button>
+    </div>
+    <div class="dialog-art" id="dialog-art" data-kind="screenshot">
+      <img src="assets/Trailer2.jpg" alt="" id="dialog-image">
+    </div>
+    <div class="dialog-player" id="dialog-player" hidden>
+      <iframe id="trailer-frame" title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="dialog-copy">
+      <h2 id="modal-title">Videoar</h2>
+      <p id="modal-desc">Vel ein trailer eller eit skjermbilete for å sjå meir nøye.</p>
+      <a class="dialog-fallback" id="trailer-fallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Opna videoen hjå Rockstar Games</a>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const track = document.getElementById("intro-track");
+      const host = document.getElementById("intro-shards");
+      const solid = document.getElementById("intro-solid");
+      const art = document.getElementById("intro-art");
+      const logo = document.getElementById("intro-logo");
+      const prompt = document.querySelector(".intro-scroll");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let seed = 1906;
+      const random = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+      const columns = 6;
+      const rows = 4;
+      const points = [];
+
+      for (let row = 0; row < rows; row += 1) {
+        points[row] = [];
+        for (let column = 0; column < columns; column += 1) {
+          let x = (column / (columns - 1)) * 100;
+          let y = (row / (rows - 1)) * 100;
+          if (column > 0 && column < columns - 1) x += (random() - .5) * 9;
+          if (row > 0 && row < rows - 1) y += (random() - .5) * 13;
+          points[row][column] = [x, y];
+        }
+      }
+
+      const triangles = [];
+      for (let row = 0; row < rows - 1; row += 1) {
+        for (let column = 0; column < columns - 1; column += 1) {
+          const a = points[row][column];
+          const b = points[row][column + 1];
+          const c = points[row + 1][column + 1];
+          const d = points[row + 1][column];
+          if (random() > .5) triangles.push([a, b, c], [a, c, d]);
+          else triangles.push([a, b, d], [b, c, d]);
+        }
+      }
+
+      const pieces = triangles.map((triangle) => {
+        const piece = document.createElement("div");
+        piece.className = "intro-piece";
+        piece.style.clipPath = "polygon(" + triangle.map((point) => point[0].toFixed(2) + "% " + point[1].toFixed(2) + "%").join(",") + ")";
+        host.appendChild(piece);
+        piece.dataset.x = String((triangle[0][0] + triangle[1][0] + triangle[2][0]) / 3 - 50);
+        piece.dataset.y = String((triangle[0][1] + triangle[1][1] + triangle[2][1]) / 3 - 50);
+        return piece;
+      });
+
+      if (reducedMotion || !Element.prototype.animate) {
+        pieces.forEach((piece) => { piece.style.opacity = "1"; });
+        solid.classList.add("on");
+      } else {
+        const order = pieces.map((_, index) => index);
+        for (let index = order.length - 1; index > 0; index -= 1) {
+          const swap = Math.floor(random() * (index + 1));
+          [order[index], order[swap]] = [order[swap], order[index]];
+        }
+        order.forEach((pieceIndex, orderIndex) => {
+          const piece = pieces[pieceIndex];
+          const scale = 1.6 + random() * 1.15;
+          const x = Number(piece.dataset.x) * scale;
+          const y = Number(piece.dataset.y) * scale;
+          const rotation = (random() - .5) * 34;
+          piece.animate([
+            { transform: "translate3d(" + x + "vw, " + y + "vh, 0) rotate(" + rotation + "deg) scale(1.18)", opacity: 0, filter: "brightness(1.8) blur(8px)" },
+            { transform: "translate3d(0, 0, 0) rotate(0) scale(1)", opacity: 1, filter: "none" }
+          ], {
+            duration: 1450,
+            delay: 220 + orderIndex * 44,
+            easing: "cubic-bezier(.16, 1, .3, 1)",
+            fill: "both"
+          });
+        });
+        window.setTimeout(() => solid.classList.add("on"), 220 + order.length * 44 + 1150);
+      }
+
+      const updateIntro = () => {
+        const distance = Math.max(track.offsetHeight - window.innerHeight, 1);
+        const progress = Math.max(0, Math.min(-track.getBoundingClientRect().top / distance, 1));
+        art.style.transform = "scale(" + (1 + progress * .28) + ")";
+        logo.style.transform = "scale(" + (1 + progress * .45) + ")";
+        logo.style.opacity = String(Math.max(0, 1 - progress * 2.2));
+        prompt.style.opacity = String(Math.max(0, 1 - progress * 5));
+      };
+      window.addEventListener("scroll", updateIntro, { passive: true });
+      window.addEventListener("resize", updateIntro);
+      updateIntro();
+    })();
+  </script>
+  <script>
+    (() => {
+      const navbar = document.getElementById("navbar");
+      const menuToggle = document.getElementById("menu-toggle");
+      const navLinks = document.getElementById("nav-linker");
+      const lightbox = document.getElementById("lightbox");
+      const modalTitle = document.getElementById("modal-title");
+      const modalDesc = document.getElementById("modal-desc");
+      const dialogArt = document.getElementById("dialog-art");
+      const dialogImage = document.getElementById("dialog-image");
+      const dialogKicker = document.getElementById("dialog-kicker");
+      const dialogPlayer = document.getElementById("dialog-player");
+      const trailerFrame = document.getElementById("trailer-frame");
+      const trailerFallback = document.getElementById("trailer-fallback");
+      const closeButton = document.getElementById("modal-close");
+      let lastTrigger = null;
+
+      const syncNavbar = () => navbar.classList.toggle("scrolled", window.scrollY > 24);
+      window.addEventListener("scroll", syncNavbar, { passive: true });
+      syncNavbar();
+
+      const closeMenu = () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Opna navigasjonen");
+        navLinks.classList.remove("open");
+        navbar.classList.remove("menu-open");
+      };
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Lukk navigasjonen" : "Opna navigasjonen");
+        navLinks.classList.toggle("open", isOpen);
+        navbar.classList.toggle("menu-open", isOpen);
+      });
+      navLinks.addEventListener("click", (event) => {
+        if (event.target.closest("a")) closeMenu();
+      });
+      document.addEventListener("click", (event) => {
+        if (navLinks.classList.contains("open") && !navbar.contains(event.target)) closeMenu();
+      });
+
+      const heroArt = document.getElementById("hero-art");
+      heroArt.addEventListener("error", () => {
+        heroArt.hidden = true;
+        document.querySelector(".hero").classList.add("image-missing");
+      });
+
+      const revealElements = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver((entries, activeObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+              activeObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealElements.forEach((element) => observer.observe(element));
+      } else {
+        revealElements.forEach((element) => element.classList.add("active"));
+      }
+
+      document.querySelectorAll("[data-kind]").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          lastTrigger = trigger;
+          const kind = trigger.dataset.kind;
+          const title = trigger.dataset.title || "Medievising";
+          const description = trigger.dataset.description || "";
+          modalTitle.textContent = title;
+          modalDesc.textContent = description;
+          dialogArt.dataset.kind = kind;
+          const videoId = trigger.dataset.video;
+          const isTrailer = kind === "trailer" && videoId;
+          dialogKicker.textContent = isTrailer ? "Offisiell video · Rockstar Games" : "Skjermbilete frå Leonida";
+          dialogArt.hidden = Boolean(isTrailer);
+          dialogPlayer.hidden = !isTrailer;
+          trailerFallback.hidden = !isTrailer;
+          if (isTrailer) {
+            trailerFrame.title = title;
+            trailerFrame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0&playsinline=1";
+            trailerFallback.href = trigger.dataset.watchUrl || "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
+          } else {
+            trailerFrame.removeAttribute("src");
+            dialogImage.style.objectPosition = trigger.dataset.position || "72% 48%";
+          }
+          lightbox.showModal();
+          closeButton.focus();
+        });
+      });
+
+      closeButton.addEventListener("click", () => lightbox.close());
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+      lightbox.addEventListener("close", () => {
+        trailerFrame.removeAttribute("src");
+        dialogPlayer.hidden = true;
+        dialogArt.hidden = false;
+        trailerFallback.hidden = true;
+        if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+      });
+      const countdownEl = document.getElementById("countdown-text");
+      const releaseDate = new Date("2026-11-19T00:00:00+01:00").getTime();
+
+      const updateTimer = () => {
+        const now = Date.now();
+        const diff = releaseDate - now;
+
+        if (diff <= 0) {
+          countdownEl.textContent = "UTE NO!";
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        const pad = (num) => String(num).padStart(2, "0");
+        countdownEl.textContent = `${days} dagar · ${pad(hours)} timar · ${pad(minutes)} min · ${pad(seconds)} s`;
+      };
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    })();
+  </script>
+</body>
+</html>

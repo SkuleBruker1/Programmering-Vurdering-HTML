@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Øving</title>
+  <style>
+    @font-face {
+      font-family: 'GtaFont';
+      src: url('fonts/GTA.otf') format('opentype');
+    }
+
+    body {
+      height: 250vh;
+      margin: 0;
+      background-color: #111;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      text-align: center;
+    }
+
+    .Gta-font {
+      font-family: 'GtaFont', sans-serif;
+      font-size: 4rem;
+    }
+
+    .bokstav-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .bokstav {
+      position: relative;
+      display: inline-block;
+      will-change: transform, opacity;
+      z-index: 2;
+      text-shadow: 0 0 10px rgba(255, 100, 200, 0.8);
+    }
+
+    .bokstav-trail {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: inline-block;
+      will-change: transform, opacity;
+      pointer-events: none;
+      z-index: 1;
+      color: #ff4da6;
+      text-shadow: 0 0 20px #ff4da6, 0 0 40px #ff007f;
+      filter: blur(4px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="Gta-font" id="explode-text">Skule Test</h1>
+  </div>
+
+  <script>
+    const heading = document.getElementById('explode-text');
+    const text = heading.textContent;
+    heading.innerHTML = '';
+
+    const items = [];
+    const trailCount = 4;
+
+    for (let char of text) {
+      const wrapper = document.createElement('span');
+      wrapper.classList.add('bokstav-wrapper');
+
+      const displayChar = char === ' ' ? '\u00A0' : char;
+
+      const x = (Math.random() - 0.5) * 800;
+      const y = (Math.random() - 0.5) * 800;
+      const r = (Math.random() - 0.5) * 720;
+
+      const mainSpan = document.createElement('span');
+      mainSpan.textContent = displayChar;
+      mainSpan.classList.add('bokstav');
+      wrapper.appendChild(mainSpan);
+
+      const trails = [];
+      for (let i = 1; i <= trailCount; i++) {
+        const trailSpan = document.createElement('span');
+        trailSpan.textContent = displayChar;
+        trailSpan.classList.add('bokstav-trail');
+        wrapper.appendChild(trailSpan);
+        trails.push({ el: trailSpan, index: i });
+      }
+
+      heading.appendChild(wrapper);
+      items.push({ main: mainSpan, trails, x, y, r });
+    }
+
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      const progress = Math.min(window.scrollY / maxScroll, 1);
+
+      items.forEach(item => {
+        item.main.style.transform = `translate(${item.x * progress}px, ${item.y * progress}px) rotate(${item.r * progress}deg)`;
+        item.main.style.opacity = 1 - progress;
+
+        item.trails.forEach(trail => {
+          const lag = Math.max(0, progress - (trail.index * 0.04));
+          const tx = item.x * lag;
+          const ty = item.y * lag;
+          const tr = item.r * lag;
+
+          trail.el.style.transform = `translate(${tx}px, ${ty}px) rotate(${tr}deg)`;
+          
+          // Fade out trail smoothly (invisible at 0 scroll and at full scroll)
+          const trailOpacity = progress === 0 ? 0 : (1 - progress) * (0.5 / trail.index);
+          trail.el.style.opacity = trailOpacity;
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
