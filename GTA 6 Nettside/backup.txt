@@ -1,4 +1,7 @@
 <!-- 
+DESSE KOMMENTARENE LIGG OGSÅ I "/GTA 6 Nettside/README.md", meir sortert å enklare og lese!
+
+
 Bruk av KI har det vore, men *før* vurderingen.
 Nokre av navnena på variablane/CSS-rule/CSS-regel vart endra av den KI-en, men eg har fiksa så mykje eg fant tilbake til korleis det var.
 Nokre av teksane (h1, h2, p osv) vart endra av KI-en med vilje, det vart fordi eg sa at den skulle gjere alt nynorsk og passande, det vart også før vurderingen.
@@ -7,9 +10,12 @@ Eg har endra og fjerna ein del av det KI-en har endra/gjort, men mest sansylegvi
 Denna nettsida var laga for GTA 6 (som no er ute), og bare *må* få ein sekser... plis? (5 går og fint egentlig, men etter det som skjedde i 8., at eg mast ein 6-er pga glatt golv, kan eg ikkje mista noko meire, dermed må eg få 6-er.. igjen)
 (godt argument?)
 
+
+
 Gode funksjonar på nettsida:
 - Custom Font
 - Responsivt design (men kan lagge på intro-art-en. Gjør i alle fall det på chromebook)
+- Insane intro
 - 
 -->
 
@@ -209,6 +215,30 @@ Gode funksjonar på nettsida:
         font-size: 11px;
       }
     }
+    .rockstar-explode {
+  margin-top: 14px;
+  font-family: 'GTA-Font', Impact, sans-serif;
+  font-size: clamp(28px, 5vw, 56px);
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--mango);
+  text-shadow: 3px 4px 0 #171318, -1px -1px 0 #171318;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.16, 1, .3, 1);
+}   
+
+    .rockstar-explode.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .rockstar-letter {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
 
     .nav-linker a {
       position: relative;
@@ -987,20 +1017,22 @@ Gode funksjonar på nettsida:
       background: radial-gradient(ellipse at center, rgba(54, 36, 42, .2), rgba(16, 12, 14, .8)), #38232a;
     }
     .dialog-art[data-kind="trailer"] img { opacity: .5; }
-    .dialog-player {
+    .dialog-vid-spiller {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #050507;
     }
-    .dialog-player[hidden] { display: none !important; }
-    .dialog-player iframe {
+    .dialog-vid-spiller[hidden] { display: none !important; }
+    .dialog-vid-spiller iframe,
+    .dialog-vid-spiller video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
     }
+    .dialog-vid-spiller video { object-fit: contain; }
     .dialog-fallback {
       display: inline-flex;
       margin-top: 18px;
@@ -1437,6 +1469,10 @@ Gode funksjonar på nettsida:
           <img src="assets/GTA-6-Logo.jpg" alt="Grand Theft Auto VI">
           <div class="gta-logo-flash"></div>
         </div>
+        <!-- Add this new element -->
+        <div id="rockstar-explode" class="rockstar-explode" aria-label="Rockstar Games">
+          RockStar<br>Games
+        </div>
       </div>
       <a class="intro-skip" href="#main">Hopp over introduksjonen</a>
       <div class="intro-scroll"><span aria-hidden="true">↓</span> Scroll ned</div>
@@ -1510,7 +1546,18 @@ Gode funksjonar på nettsida:
           <p class="section-aside">Frå den første traileren til den nyaste lanseringsvideoen — sjå dei offisielle videoane frå Rockstar Games.</p>
         </div>
         <div class="trailer-grid">
-          <button class="media-card reveal" type="button" data-kind="trailer" data-title="Launch Trailer" data-video="rz1B4B2yBZY" data-watch-url="https://www.rockstargames.com/VI/launch-trailer" data-description="Den offisielle lanseringstraileren frå Rockstar Games. Publisert 15. oktober 2026 · 1 minutt og 29 sekund.">
+          <button class="media-card reveal" type="button" data-kind="trailer" data-title="GTA VI Fly" data-mp4="assets/GTA_VI_Fly.mp4" data-description="Ei flytur over Leonida.">
+            <span class="media-thumb thumb-one">
+              <img src="assets/Vice-City.jpg" alt="" loading="lazy">
+              <span class="thumb-index">EIGE KLIPP</span>
+              <span class="play-circle" aria-hidden="true"></span>
+            </span>
+            <div class="media-info">
+              <span class="media-tag">Leonida</span>
+              <div class="media-title-row"><h3>GTA VI Fly</h3><span aria-hidden="true">↗</span></div>
+            </div>
+          </button>
+          <button class="media-card reveal" type="button" data-kind="trailer" data-title="Launch Trailer" data-mp4="assets/Launch-Trailer.mp4" data-video="rz1B4B2yBZY" data-watch-url="https://www.rockstargames.com/VI/launch-trailer" data-description="Den offisielle lanseringstraileren frå Rockstar Games. Publisert 15. oktober 2026 · 1 minutt og 29 sekund.">
             <span class="media-thumb thumb-two">
               <img src="assets/Launch-Trailer.jpg" alt="" loading="lazy">
               <span class="thumb-index">15. OKT / 2026</span>
@@ -1521,7 +1568,7 @@ Gode funksjonar på nettsida:
               <div class="media-title-row"><h3>Launch Trailer</h3><span aria-hidden="true">↗</span></div>
             </div>
           </button>
-          <button class="media-card reveal reveal-delay" type="button" data-kind="trailer" data-title="An Extended Look" data-video="tJbzMqJGH4k" data-watch-url="https://www.rockstargames.com/VI/an-extended-look" data-description="Eit utvida glimt av Grand Theft Auto VI, spela inn direkte frå PlayStation 5. Publisert 27. august 2026 · 26 minutt og 48 sekund.">
+          <button class="media-card reveal reveal-delay" type="button" data-kind="trailer" data-title="An Extended Look" data-mp4="assets/An-Extended-Look.mp4" data-video="tJbzMqJGH4k" data-watch-url="https://www.rockstargames.com/VI/an-extended-look" data-description="Eit utvida syn av GTA VI, spela inn direkte frå PlayStation 5. Publisert 27. august 2026 · 26 minutt og 48 sekund.">
             <span class="media-thumb thumb-one">
               <img src="assets/extene.jpg" alt="" loading="lazy">
               <span class="thumb-index">27. AUG / 2026</span>
@@ -1532,7 +1579,7 @@ Gode funksjonar på nettsida:
               <div class="media-title-row"><h3>An Extended Look</h3><span aria-hidden="true">↗</span></div>
             </div>
           </button>
-          <button class="media-card reveal reveal-delay" type="button" data-kind="trailer" data-title="Trailer 2" data-video="VQRLujxTm3c" data-watch-url="https://www.rockstargames.com/VI/trailer-2" data-description="Den andre offisielle traileren frå Rockstar Games. Publisert 6. mai 2025 · 2 minutt og 47 sekund.">
+          <button class="media-card reveal reveal-delay" type="button" data-kind="trailer" data-title="Trailer 2" data-mp4="assets/Trailer2.mp4" data-video="VQRLujxTm3c" data-watch-url="https://www.rockstargames.com/VI/trailer-2" data-description="Den andre offisielle traileren frå Rockstar Games. Publisert 6. mai 2025 · 2 minutt og 47 sekund.">
             <span class="media-thumb thumb-two">
               <img src="assets/Trailer2.jpg" alt="" loading="lazy">
               <span class="thumb-index">6. MAI / 2025</span>
@@ -1543,7 +1590,7 @@ Gode funksjonar på nettsida:
               <div class="media-title-row"><h3>Trailer 2</h3><span aria-hidden="true">↗</span></div>
             </div>
           </button>
-          <button class="media-card reveal reveal-delay" type="button" data-kind="trailer" data-title="Trailer 1" data-video="QdBZY2fkU-0" data-watch-url="https://www.rockstargames.com/VI/trailer-1" data-description="Den første offisielle traileren frå Rockstar Games. Publisert 4. desember 2023 · 1 minutt og 31 sekund.">
+          <button class="media-card reveal reveal-delay" type="button" data-kind="trailer" data-title="Trailer 1" data-mp4="assets/Trailer1.mp4" data-video="QdBZY2fkU-0" data-watch-url="https://www.rockstargames.com/VI/trailer-1" data-description="Den første offisielle traileren frå Rockstar Games. Publisert 4. desember 2023 · 1 minutt og 31 sekund.">
             <span class="media-thumb thumb-three">
               <img src="assets/Trailer1.jpg" alt="" loading="lazy">
               <span class="thumb-index">4. DES / 2023</span>
@@ -1568,32 +1615,32 @@ Gode funksjonar på nettsida:
           <p class="section-aside">Eit glimt av Vice City og menneska som kallar Leonida heimen sin.</p>
         </div>
         <div class="gallery-grid">
-          <button class="shot shot-wide reveal" type="button" data-kind="screenshot" data-title="Jason Duval" data-description="Jason held seg heime i Keys-området. Kvar dag byr på eit nytt val mellom ein trygg jobb og eit farlegare liv." data-position="73% 39%">
+          <button class="shot shot-wide reveal" type="button" data-kind="screenshot" data-title="Jason Duval" data-image="assets/Jason_Duval.jpg" data-description="Jason held seg heime i Keys-området. Kvar dag byr på eit nytt val mellom ein trygg jobb og eit farlegare liv." data-position="73% 39%">
             <span class="shot-image shot-ocean"><img src="assets/Jason_Duval.jpg" alt="" loading="lazy"></span>
             <span class="shot-label">Jason Duval</span>
             <div class="shot-caption"><div><h3>Jason Duval</h3><p>Livet i Leonida</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
           </button>
-          <button class="shot shot-narrow reveal reveal-delay" type="button" data-kind="screenshot" data-title="Eit liv i Keys" data-description="Ein roleg dag i Leonida kan endre seg på eit augneblink." data-position="90% 8%">
+          <button class="shot shot-narrow reveal reveal-delay" type="button" data-kind="screenshot" data-title="Eit liv i Keys" data-image="assets/Jason_Duval1.jpg" data-description="Ein roleg dag i Leonida kan endre seg på eit augneblink." data-position="90% 8%">
             <span class="shot-image shot-mango"><img src="assets/Jason_Duval1.jpg" alt="" loading="lazy"></span>
             <span class="shot-label">Keys-området</span>
             <div class="shot-caption"><div><h3>Eit liv i Keys</h3><p>Jason si side av historia</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
           </button>
-          <button class="shot shot-half reveal" type="button" data-kind="screenshot" data-title="Lucia Caminos" data-description="Lucia kjenner risikoen. No er ho fast bestemt på å ta kontroll over si eiga framtid." data-position="84% 76%">
+          <button class="shot shot-half reveal" type="button" data-kind="screenshot" data-title="Lucia Caminos" data-image="assets/Lucia_Caminos.jpg" data-description="Lucia kjenner risikoen. No er ho fast bestemt på å ta kontroll over si eiga framtid." data-position="84% 76%">
             <span class="shot-image shot-harbor"><img src="assets/Lucia_Caminos.jpg" alt="" loading="lazy"></span>
             <span class="shot-label">Lucia Caminos</span>
             <div class="shot-caption"><div><h3>Lucia Caminos</h3><p>Eit nytt kapittel</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
           </button>
-          <button class="shot shot-half reveal reveal-delay" type="button" data-kind="screenshot" data-title="Vice City" data-description="Neonlys, palmar og ei by som aldri går heilt til ro." data-position="20% 73%">
+          <button class="shot shot-half reveal reveal-delay" type="button" data-kind="screenshot" data-title="Vice City" data-image="assets/Vice-City.jpg" data-description="Neonlys, palmar og ei by som aldri går heilt til ro." data-position="20% 73%">
             <span class="shot-image shot-safehouse"><img src="assets/Vice-City.jpg" alt="" loading="lazy"></span>
             <span class="shot-label">Vice City</span>
             <div class="shot-caption"><div><h3>Vice City</h3><p>Solskin på overflata</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
           </button>
-          <button class="shot shot-half reveal" type="button" data-kind="screenshot" data-title="Langs kysten" data-description="Leonida strekkjer seg frå storbygatene til opne farvatn og stille bukter." data-position="20% 73%">
+          <button class="shot shot-half reveal" type="button" data-kind="screenshot" data-title="Langs kysten" data-image="assets/Vice_City_Boat.jpg" data-description="Leonida strekkjer seg frå storbygatene til opne farvatn og stille bukter." data-position="20% 73%">
             <span class="shot-image shot-safehouse"><img src="assets/Vice_City_Boat.jpg" alt="" loading="lazy"></span>
             <span class="shot-label">Kystlinja</span>
             <div class="shot-caption"><div><h3>Langs kysten</h3><p>Leonida frå vassida</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
           </button>
-          <button class="shot shot-half reveal reveal-delay" type="button" data-kind="screenshot" data-title="Jason og Lucia" data-description="To liv på kollisjonskurs. I Leonida kan eit forhold vere det einaste som held planen saman." data-position="20% 73%">
+          <button class="shot shot-half reveal reveal-delay" type="button" data-kind="screenshot" data-title="Jason og Lucia" data-image="assets/Jason_and_Lucia.jpg" data-description="To liv på kollisjonskurs. I Leonida kan eit forhold vere det einaste som held planen saman." data-position="20% 73%">
             <span class="shot-image shot-safehouse"><img src="assets/Jason_and_Lucia.jpg" alt="" loading="lazy"></span>
             <span class="shot-label">Jason og Lucia</span>
             <div class="shot-caption"><div><h3>Jason og Lucia</h3><p>Saman mot resten</p></div><span class="shot-open" aria-hidden="true">↗</span></div>
@@ -1630,15 +1677,16 @@ Gode funksjonar på nettsida:
       <button class="lightbox-close" id="modal-close" type="button" aria-label="Lukk visinga">×</button>
     </div>
     <div class="dialog-art" id="dialog-art" data-kind="screenshot">
-      <img src="assets/Trailer2.jpg" alt="" id="dialog-image">
+      <img src="" alt="" id="dialog-image">
     </div>
-    <div class="dialog-player" id="dialog-player" hidden>
-      <iframe id="trailer-frame" title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="dialog-vid-spiller" id="dialog-vid-spiller" hidden>
+      <iframe id="trailer-frame" title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+      <video id="trailer-video" controls playsinline hidden></video>
     </div>
     <div class="dialog-copy">
       <h2 id="modal-title">Videoar</h2>
       <p id="modal-desc">Vel ein trailer eller eit skjermbilete for å sjå meir nøye.</p>
-      <a class="dialog-fallback" id="trailer-fallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Opna videoen hjå Rockstar Games</a>
+      <a class="dialog-fallback" id="trailer-fallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Opna videoen i ei ny fane</a>
     </div>
   </dialog>
 
@@ -1732,6 +1780,48 @@ Gode funksjonar på nettsida:
       window.addEventListener("scroll", updateIntro, { passive: true });
       window.addEventListener("resize", updateIntro);
       updateIntro();
+      const rockstarEl = document.getElementById("rockstar-explode");
+
+if (rockstarEl && !reducedMotion) {
+  const lines = ["RockStar", "Games"];
+  rockstarEl.innerHTML = lines
+    .map(line =>
+      line
+        .split("")
+        .map(char => `<span class="rockstar-letter">${char}</span>`)
+        .join("")
+    )
+    .join("<br>");
+
+  const letters = rockstarEl.querySelectorAll(".rockstar-letter");
+
+  setTimeout(() => {
+    rockstarEl.classList.add("visible");
+  }, 3400);
+
+  setTimeout(() => {
+    letters.forEach((letter) => {
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 120 + Math.random() * 220;
+      const x = Math.cos(angle) * distance;
+      const y = Math.sin(angle) * distance;
+      const rotate = (Math.random() - 0.5) * 720;
+
+      letter.animate(
+        [
+          { transform: "translate3d(0, 0, 0) rotate(0deg) scale(1)", opacity: 1 },
+          { transform: `translate3d(${x}px, ${y}px, 0) rotate(${rotate}deg) scale(1.4)`, opacity: 0 }
+        ],
+        {
+          duration: 1100,
+          easing: "cubic-bezier(.16, 1, .3, 1)",
+          fill: "forwards"
+        }
+      );
+    });
+  }, 4200);
+}
+
     })();
   </script>
   <script>
@@ -1745,8 +1835,9 @@ Gode funksjonar på nettsida:
       const dialogArt = document.getElementById("dialog-art");
       const dialogImage = document.getElementById("dialog-image");
       const dialogKicker = document.getElementById("dialog-kicker");
-      const dialogPlayer = document.getElementById("dialog-player");
+      const dialogPlayer = document.getElementById("dialog-vid-spiller");
       const trailerFrame = document.getElementById("trailer-frame");
+      const trailerVideo = document.getElementById("trailer-video");
       const trailerFallback = document.getElementById("trailer-fallback");
       const closeButton = document.getElementById("modal-close");
       let lastTrigger = null;
@@ -1805,32 +1896,61 @@ Gode funksjonar på nettsida:
           modalTitle.textContent = title;
           modalDesc.textContent = description;
           dialogArt.dataset.kind = kind;
-          const videoId = trigger.dataset.video;
-          const isTrailer = kind === "trailer" && videoId;
+          const videoPath = trigger.dataset.mp4;
+          const isTrailer = kind === "trailer" && videoPath;
           dialogKicker.textContent = isTrailer ? "Offisiell video · Rockstar Games" : "Skjermbilete frå Leonida";
           dialogArt.hidden = Boolean(isTrailer);
           dialogPlayer.hidden = !isTrailer;
-          trailerFallback.hidden = !isTrailer;
+          trailerVideo.hidden = !isTrailer;
+          trailerFallback.hidden = true;
           if (isTrailer) {
+            trailerVideo.src = videoPath;
+            trailerFallback.href = trigger.dataset.watchUrl || videoPath;
+            trailerFrame.dataset.video = trigger.dataset.video || "";
             trailerFrame.title = title;
-            trailerFrame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0&playsinline=1";
-            trailerFallback.href = trigger.dataset.watchUrl || "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
-          } else {
+            trailerFrame.hidden = true;
             trailerFrame.removeAttribute("src");
+          } else {
+            dialogImage.src = trigger.dataset.image;
+            dialogImage.alt = title;
             dialogImage.style.objectPosition = trigger.dataset.position || "72% 48%";
           }
           lightbox.showModal();
           closeButton.focus();
+          if (isTrailer) {
+            trailerVideo.play().catch(() => {
+              if (!trailerVideo.error && !trailerFrame.src) trailerFallback.hidden = false;
+            });
+          }
         });
       });
 
+      trailerVideo.addEventListener("error", () => {
+        if (dialogPlayer.hidden) return;
+        const videoId = trailerFrame.dataset.video;
+        if (videoId) {
+          trailerVideo.hidden = true;
+          trailerFrame.hidden = false;
+          trailerFrame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0&playsinline=1";
+        } else {
+          trailerFallback.hidden = false;
+        }
+      });
+      trailerFrame.addEventListener("error", () => {
+        if (!dialogPlayer.hidden) trailerFallback.hidden = false;
+      });
       closeButton.addEventListener("click", () => lightbox.close());
       lightbox.addEventListener("click", (event) => {
         if (event.target === lightbox) lightbox.close();
       });
       lightbox.addEventListener("close", () => {
+        trailerVideo.pause();
+        trailerVideo.removeAttribute("src");
+        trailerVideo.load();
         trailerFrame.removeAttribute("src");
+        trailerFrame.hidden = true;
         dialogPlayer.hidden = true;
+        trailerVideo.hidden = true;
         dialogArt.hidden = false;
         trailerFallback.hidden = true;
         if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
