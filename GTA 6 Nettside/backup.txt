@@ -154,6 +154,7 @@ Gode funksjonar på nettsida:
       background: rgba(23, 19, 24, .94);
       backdrop-filter: blur(16px);
     }
+    .brand-wrap { position: relative; z-index: 1; }
     .brand-logo {
       display: inline-flex;
       align-items: center;
@@ -161,6 +162,7 @@ Gode funksjonar på nettsida:
       text-decoration: none;
     }
     .brand-mark {
+      position: relative;
       display: grid;
       width: 36px;
       height: 36px;
@@ -172,6 +174,71 @@ Gode funksjonar på nettsida:
       font-size: 16px;
       letter-spacing: -.04em;
       transform: rotate(-9deg);
+    }
+    .brand-mark::after {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      height: 20px;
+      border-left: 1px solid rgba(243, 202, 105, .8);
+      content: "";
+      opacity: 0;
+      transform: translateX(-50%) scaleY(0);
+      transform-origin: top;
+      transition: transform .5s ease, opacity .15s ease .4s;
+    }
+    .brand-doll {
+      position: absolute;
+      z-index: 1;
+      top: 56px;
+      left: 18px;
+      width: 78px;
+      height: 78px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-50%) translateY(-20px) scale(.85);
+      transform-origin: 50% 0;
+      transition: opacity .2s ease, visibility .2s ease;
+    }
+    .brand-doll img {
+      position: absolute;
+      top: -15px;
+      left: -39px;
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      transform: rotate(180deg);
+    }
+    .brand-wrap.doll-visible .brand-mark::after {
+      opacity: 1;
+      transform: translateX(-50%) scaleY(1);
+      transition: transform .55s ease, opacity .15s ease .4s;
+    }
+    .brand-wrap.doll-retracting .brand-mark::after {
+      transform: translateX(-50%) scaleY(0);
+    }
+    .brand-wrap.doll-visible .brand-doll {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0) scale(1);
+      animation: doll-swing 2.4s ease-in-out infinite alternate;
+    }
+    .brand-wrap.doll-retracting .brand-doll {
+      visibility: visible;
+      animation: doll-retract .6s ease-in forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-wrap.doll-visible .brand-doll { animation: none; }
+      .brand-wrap.doll-retracting .brand-doll { animation: none; }
+    }
+    @keyframes doll-swing {
+      from { transform: translateX(-50%) translateY(0) scale(1) rotate(-5deg); }
+      to { transform: translateX(-50%) translateY(0) scale(1) rotate(5deg); }
+    }
+    @keyframes doll-retract {
+      from { opacity: 1; transform: translateX(-50%) translateY(0) scale(1) rotate(0deg); }
+      to { opacity: 0; transform: translateX(-50%) translateY(-22px) scale(.82) rotate(-8deg); }
     }
     .brand-word {
       font-family: var(--display);
@@ -215,30 +282,39 @@ Gode funksjonar på nettsida:
         font-size: 11px;
       }
     }
-    .rockstar-explode {
-  margin-top: 14px;
-  font-family: 'GTA-Font', Impact, sans-serif;
-  font-size: clamp(28px, 5vw, 56px);
-  line-height: 0.95;
-  letter-spacing: 0.06em;
-  text-align: center;
-  color: var(--mango);
-  text-shadow: 3px 4px 0 #171318, -1px -1px 0 #171318;
-  opacity: 0;
-  transform: scale(0.85);
-  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.16, 1, .3, 1);
-}   
+      .rockstar-explode {
+        margin-top: 14px;
+        font-family: 'GTA-Font', Impact, sans-serif;
+        font-size: clamp(28px, 5vw, 56px);
+        line-height: 0.95;
+        letter-spacing: 0.06em;
+        text-align: center;
+        opacity: 0;
+        transform: scale(0.85);
+        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.16, 1, .3, 1);
+      }
 
-    .rockstar-explode.visible {
-      opacity: 1;
-      transform: scale(1);
-    }
+      .rockstar-explode.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
 
-    .rockstar-letter {
-      display: inline-block;
-      will-change: transform, opacity;
-    }
+      .rockstar-letter {
+        display: inline-block;
+        will-change: transform, opacity;
 
+        background: linear-gradient(
+          180deg,
+          #9d4edd 12%,
+          #ff4d94 52%,
+          var(--mango, /* Yellow mango haha.. (Yuri) */ #ffd166) 90%
+        ); /* Brukt KI for å finne rett fargekombinasjon */
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+
+        filter: drop-shadow(3px 4px 0 #171318) drop-shadow(-1px -1px 0 #171318);
+      }
 
     .nav-linker a {
       position: relative;
@@ -1469,7 +1545,6 @@ Gode funksjonar på nettsida:
           <img src="assets/GTA-6-Logo.jpg" alt="Grand Theft Auto VI">
           <div class="gta-logo-flash"></div>
         </div>
-        <!-- Add this new element -->
         <div id="rockstar-explode" class="rockstar-explode" aria-label="Rockstar Games">
           RockStar<br>Games
         </div>
@@ -1479,10 +1554,15 @@ Gode funksjonar på nettsida:
     </div>
   </section>
   <header class="navbar" id="navbar">
-    <a class="brand-logo" href="#top" aria-label="GTA VI — back to top">
-      <span class="brand-mark" aria-hidden="true">GTA</span>
-      <span class="brand-word">GTA <span>VI</span></span>
-    </a>
+    <div class="brand-wrap" id="brand-wrap">
+      <a class="brand-logo" id="brand-logo" href="#top" aria-label="GTA VI — back to top" aria-expanded="false" aria-controls="brand-doll">
+        <span class="brand-mark" aria-hidden="true">GTA</span>
+        <span class="brand-word">GTA <span>VI</span></span>
+      </a>
+      <span class="brand-doll" id="brand-doll" aria-hidden="true">
+        <img src="assets/cyberdoll.png" alt="">
+      </span>
+    </div>
 
     <div class="nav-timer" id="gta-timer" aria-live="off">
       <span class="GTA-Font">Lansering:</span>
@@ -1827,6 +1907,8 @@ if (rockstarEl && !reducedMotion) {
   <script>
     (() => {
       const navbar = document.getElementById("navbar");
+      const brandWrap = document.getElementById("brand-wrap");
+      const brandLogo = document.getElementById("brand-logo");
       const menuToggle = document.getElementById("menu-toggle");
       const navLinks = document.getElementById("nav-linker");
       const lightbox = document.getElementById("lightbox");
@@ -1841,6 +1923,29 @@ if (rockstarEl && !reducedMotion) {
       const trailerFallback = document.getElementById("trailer-fallback");
       const closeButton = document.getElementById("modal-close");
       let lastTrigger = null;
+      let dollHideTimer;
+      let dollRetractTimer;
+
+      const retractDoll = () => {
+        brandWrap.classList.remove("doll-visible");
+        brandWrap.classList.add("doll-retracting");
+        brandLogo.setAttribute("aria-expanded", "false");
+        dollRetractTimer = window.setTimeout(() => {
+          brandWrap.classList.remove("doll-retracting");
+        }, 650);
+      };
+      brandLogo.addEventListener("click", () => {
+        window.clearTimeout(dollHideTimer);
+        window.clearTimeout(dollRetractTimer);
+        brandWrap.classList.remove("doll-retracting");
+        if (brandWrap.classList.contains("doll-visible")) {
+          retractDoll();
+          return;
+        }
+        brandWrap.classList.add("doll-visible");
+        brandLogo.setAttribute("aria-expanded", "true");
+        dollHideTimer = window.setTimeout(retractDoll, 6500);
+      });
 
       const syncNavbar = () => navbar.classList.toggle("scrolled", window.scrollY > 24);
       window.addEventListener("scroll", syncNavbar, { passive: true });

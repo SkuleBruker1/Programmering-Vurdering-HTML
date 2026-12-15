@@ -8,8 +8,15 @@ Denna nettsida var laga for GTA 6 (som no er ute), og bare *må* få ein sekser.
 
 
 
-Gode funksjonar på nettsida:
+## Gode funksjonar på nettsida:
 - Custom Font
 - Responsivt design (men kan lagge på intro-art-en. Gjør i alle fall det på chromebook)
 - Insane intro
 - 
+
+
+## Nye funksjonar:
+- Eksploderende "Rockstar Games" tekst på introen.(Matcher de klassiske GTA 6 fargene)
+- Fungerende video spiller (Lærte det frå ein tut tidligare)
+- Youtube spilling i nettsiden (For trailerene, funket før, men slutter å funke. Om det funker på deg er det bra.)
+- Hengende Cyberleek karakter trykker du på "GTA" knappen på topp-baren, venstre hjørne (til venstre for: "GTA <span>VI</span>"/"$\color{black}{\textsf{GTA}}$ $\color{red}{\textsf{VI}}$")
