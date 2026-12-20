@@ -1,3 +1,5 @@
+# __VENLIGST OPNE I EIN *".MD"* FIL PREVIEW/OPNAR.__
+
 # Bruk av KI har det vore, men *før* vurderingen.
 > Nokre av navnena på variablane/CSS-rule/CSS-regel vart endra av den KI-en, men eg har > > fiksa så mykje eg fant tilbake til korleis det var.
 > Nokre av teksane (h1, h2, p osv) vart endra av KI-en med vilje, det vart fordi eg sa at den skulle gjere alt nynorsk og passande, det vart også før vurderingen.
@@ -10,7 +12,7 @@
 ";
 
 
-Denna nettsida var laga for GTA 6 (som no er ute), og bare **må** få ein sekser... plis? (5 går og fint egentlig, men etter det som skjedde i 8., at eg tapte ein 6-er pga glatt golv, kan eg ikkje mista noko meire, dermed må eg få 6-er.. igjen, __**eg skulle hat 6-er i snitt i programmering**__
+Denna nettsida var laga for GTA 6 (som no er ute), og bare **må** få ein sekser... plis? Etter det som skjedde i 8., at eg tapte ein 6-er pga glatt golv, kan eg ikkje mista noko meire, dermed må eg få 6-er.. igjen, __**eg skulle hat 6-er i snitt i programmering**__
 ***(godt argument?)***)
 
 
@@ -21,12 +23,12 @@ Denna nettsida var laga for GTA 6 (som no er ute), og bare **må** få ein sekse
 - Kul intro
 - Video spelar (Bruk av KI eller/og Tut tidligare)
 - Bilde spelar/viewer
-- 
+- Fungerande Videoar
 
 
 ## Nye funksjonar:
 - Eksploderende "Rockstar Games" tekst på introen.(Matcher de klassiske GTA 6 fargene)
 - Fungerende video spiller (Lærte det frå ein tut tidligare)
 - Youtube spilling i nettsiden (For trailerene, funket før, men slutter å funke. Om det funker på deg er det bra.)
-- Hengende Cyberleek karakter trykker du på "GTA" knappen på topp-baren, venstre hjørne (til venstre for: "GTA <span>VI</span>"/"$\color{black}{\textsf{GTA}}$ $\color{red}{\textsf{VI}}$")
+- Hengende Cyberleek(**Han som hacket rockstar og stjal spelet deiras**) karakter trykker du på "GTA" knappen på topp-baren, venstre hjørne (til venstre for: "GTA <span>VI</span>"/"$\color{black}{\textsf{GTA}}$ $\color{red}{\textsf{VI}}$")
 - 
