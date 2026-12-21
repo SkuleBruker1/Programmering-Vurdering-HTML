@@ -395,6 +395,256 @@ button {
   color: var(--ink);
   background: var(--mango);
 }
+.nav-tool {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid rgba(245, 237, 223, 0.42);
+  border-radius: 50%;
+  color: var(--paper);
+  background: rgba(23, 19, 24, 0.55);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.nav-tool:hover,
+.nav-tool[aria-expanded="true"] {
+  border-color: var(--mango);
+  color: var(--ink);
+  background: var(--mango);
+  transform: translateY(-2px);
+}
+.nav-radio-toggle span {
+  font-family: var(--serif);
+  font-size: 17px;
+}
+.nav-phone-toggle span {
+  font-size: 14px;
+  transform: rotate(-12deg);
+}
+.radio-panel,
+.phone-panel {
+  position: fixed;
+  z-index: 220;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+.radio-panel[hidden],
+.phone-panel[hidden] {
+  display: none;
+}
+.radio-panel {
+  top: 88px;
+  right: max(24px, calc((100vw - var(--wrap)) / 2));
+  width: min(330px, calc(100vw - 32px));
+  overflow: hidden;
+  border: 1px solid rgba(245, 237, 223, 0.18);
+  background: rgba(23, 19, 24, 0.97);
+  backdrop-filter: blur(18px);
+  animation: device-in 0.22s ease-out both;
+}
+.radio-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.radio-panel-top .eyebrow {
+  display: flex;
+  margin-bottom: 5px;
+}
+.radio-panel-top strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.radio-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--paper);
+  background: transparent;
+  cursor: pointer;
+}
+.radio-stations {
+  display: grid;
+  padding: 8px 12px;
+}
+.radio-station {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.radio-station span {
+  font-family: var(--display);
+  color: var(--coral);
+}
+.radio-station strong {
+  font-size: 12px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.radio-station.active,
+.radio-station:hover {
+  color: var(--ink);
+  background: var(--mango);
+}
+.radio-station.active span {
+  color: var(--ink);
+}
+.radio-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+}
+.radio-play {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--mango);
+  cursor: pointer;
+}
+.radio-play:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.radio-volume {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+}
+.radio-volume label {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.radio-volume input {
+  accent-color: var(--coral);
+  width: 100%;
+}
+.radio-status {
+  margin: 0;
+  padding: 0 18px 16px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.phone-panel {
+  right: 28px;
+  bottom: 28px;
+  width: 220px;
+  height: 420px;
+  padding: 9px;
+  border: 2px solid #4b4147;
+  border-radius: 29px;
+  background: #08070a;
+  animation: phone-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: bottom right;
+}
+.phone-panel::before {
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  left: 50%;
+  width: 58px;
+  height: 14px;
+  border-radius: 0 0 10px 10px;
+  background: #08070a;
+  content: "";
+  transform: translateX(-50%);
+}
+.phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 21px;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 50% 29%, rgba(243, 202, 105, 0.28), transparent 24%),
+    linear-gradient(160deg, #6d3a50 0%, #a64f58 48%, #305c63 100%);
+  text-align: center;
+}
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 12px 0;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.phone-avatar {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin: 62px auto 10px;
+  place-items: center;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  font-family: var(--display);
+  font-size: 24px;
+  box-shadow: 0 10px 24px rgba(23, 19, 24, 0.35);
+}
+.phone-time {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+.phone-screen h2 {
+  margin: 7px 12px 3px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.phone-message {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-style: italic;
+}
+.phone-actions {
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  left: 0;
+  display: flex;
+  justify-content: space-evenly;
+  font-size: 12px;
+  opacity: 0.72;
+}
+@keyframes device-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes phone-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.92) rotate(3deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
 .menu-toggle {
   display: none;
   width: 44px;
@@ -1490,6 +1740,20 @@ footer {
   .nav-linker .nav-cta {
     margin-top: 8px;
     text-align: center;
+  }
+  .nav-linker .nav-tool {
+    width: 100%;
+    height: 44px;
+    margin-top: 8px;
+    border-radius: 0;
+  }
+  .radio-panel {
+    top: 78px;
+    right: 16px;
+  }
+  .phone-panel {
+    right: 16px;
+    bottom: 16px;
   }
   .hero {
     min-height: max(670px, 100svh);

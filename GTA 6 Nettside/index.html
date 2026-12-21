@@ -1,21 +1,39 @@
 <!-- 
 DESSE KOMMENTARENE LIGG OGSÅ I "/GTA 6 Nettside/README.md", meir sortert å enklare og lese!
 
+# __VENLIGST OPNE I EIN *".MD"* FIL PREVIEW/OPNAR.__
 
-Bruk av KI har det vore, men *før* vurderingen.
-Nokre av navnena på variablane/CSS-rule/CSS-regel vart endra av den KI-en, men eg har fiksa så mykje eg fant tilbake til korleis det var.
-Nokre av teksane (h1, h2, p osv) vart endra av KI-en med vilje, det vart fordi eg sa at den skulle gjere alt nynorsk og passande, det vart også før vurderingen.
-Eg har endra og fjerna ein del av det KI-en har endra/gjort, men mest sansylegvis er det fortsatt noko "KI lignande" du komme til å finne om du leitar.
+# Bruk av KI har det vore, men *før* vurderingen.
+> Nokre av navnena på variablane/CSS-rule/CSS-regel vart endra av den KI-en, men eg har > > fiksa så mykje eg fant tilbake til korleis det var.
+> Nokre av teksane (h1, h2, p osv) vart endra av KI-en med vilje, det vart fordi eg sa at den skulle gjere alt nynorsk og passande, det vart også før vurderingen.
+> **Eg har endra og fjerna/redigert ein del av det KI-en har endra/gjort, men mest sansylegvis er det fortsatt noko "KI lignande" du komme til å finne om du leitar.**
+> Eg har brukt KI for rekning av dei fleste "tilfeldige" matte stykkene. T.D:
+"       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+";
 
-Denna nettsida var laga for GTA 6 (som no er ute), og bare *må* få ein sekser... plis? (5 går og fint egentlig, men etter det som skjedde i 8., at eg mast ein 6-er pga glatt golv, kan eg ikkje mista noko meire, dermed må eg få 6-er.. igjen)
-(godt argument?)
+
+Denna nettsida var laga for GTA 6 (som no er ute), og bare **må** få ein sekser... plis? Etter det som skjedde i 8., at eg tapte ein 6-er pga glatt golv, kan eg ikkje mista noko meire, dermed må eg få 6-er.. igjen, __**eg skulle hat 6-er i snitt i programmering**__
+***(godt argument?)***)
 
 
 
-Gode funksjonar på nettsida:
-- Custom Font
-- Responsivt design (men kan lagge på intro-art-en. Gjør i alle fall det på chromebook)
-- Insane intro
+## Gode funksjonar på nettsida:
+- Custom Font (GTA's offisielle font)
+- Responsivt design (men kan lagge på intro-art-en. Gjør i alle fall det på chromebook-en.)
+- Kul intro
+- Video spelar (Bruk av KI eller/og Tut tidligare)
+- Bilde spelar/viewer
+- Fungerande Videoar
+
+
+## Nye funksjonar:
+- Eksploderende "Rockstar Games" tekst på introen.(Matcher de klassiske GTA 6 fargene)
+- Fungerende video spiller (Lærte det frå ein tut tidligare)
+- Youtube spilling i nettsiden (For trailerene, funket før, men slutter å funke. Om det funker på deg er det bra.)
+- Hengende Cyberleek(**Han som hacket rockstar og stjal spelet deiras**) karakter trykker du på "GTA" knappen på topp-baren, venstre hjørne (til venstre for: "GTA <span>VI</span>"/"$\color{black}{\textsf{GTA}}$ $\color{red}{\textsf{VI}}$")
 - 
 -->
 
@@ -61,7 +79,7 @@ Gode funksjonar på nettsida:
         <span class="brand-word">GTA <span>VI</span></span>
       </a>
       <span class="brand-doll" id="brand-doll" aria-hidden="true">
-        <img src="assets/cyberdoll.png" alt="">
+        <img src="assets/cyberdoll.jpg" alt="">
       </span>
     </div>
 
@@ -78,8 +96,66 @@ Gode funksjonar på nettsida:
       <a href="#trailers">Trailerar</a>
       <a href="#screenshots">Skjermbilete</a>
       <a class="nav-cta GTA-Font" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Pre-Order</a>
+      <button class="nav-tool nav-radio-toggle" id="radio-toggle" type="button" aria-label="Opna Radio Leonida" aria-expanded="false" aria-controls="radio-panel">
+        <span aria-hidden="true">♪</span>
+      </button>
+      <button class="nav-tool nav-phone-toggle" id="phone-toggle" type="button" aria-label="Opna telefonen" aria-expanded="false" aria-controls="phone-panel">
+        <span aria-hidden="true">☎</span>
+      </button>
     </nav>
   </header>
+
+  <aside class="radio-panel" id="radio-panel" aria-label="Radio Leonida" hidden>
+    <div class="radio-panel-top">
+      <div>
+        <span class="eyebrow">Leonida FM</span>
+        <strong id="radio-current">Vel ein stasjon</strong>
+      </div>
+      <button class="radio-close" id="radio-close" type="button" aria-label="Lukk radioen">×</button>
+    </div>
+    <div class="radio-stations" role="radiogroup" aria-label="Radiostasjonar">
+      <button class="radio-station active" type="button" role="radio" aria-checked="true" data-title="Emotion" data-src="assets/radio/emotion/(sanger(det er 2)).mp3">
+        <span>01</span>
+        <strong>Vice FM</strong>
+      </button>
+      <button class="radio-station" type="button" role="radio" aria-checked="false" data-title="V-Rock" data-src="assets/radio/v-rock/(sanger(det er 2)).mp3">
+        <span>02</span>
+        <strong>Keys 96.2</strong>
+      </button>
+      <button class="radio-station" type="button" role="radio" aria-checked="false" data-title="Vice City FM" data-src="assets/radio/v-c-fm/(sanger(det er 2)).mp3">
+        <span>03</span>
+        <strong>Leonida Nights</strong>
+      </button>
+    </div>
+    <div class="radio-controls">
+      <button class="radio-play" id="radio-play" type="button" aria-label="Spel radioen" disabled>
+        <span aria-hidden="true">▶</span>
+      </button>
+      <div class="radio-volume">
+        <label for="radio-volume">Volum</label>
+        <input id="radio-volume" type="range" min="0" max="1" step="0.05" value="0.7">
+      </div>
+    </div>
+    <p class="radio-status" id="radio-status" aria-live="polite">Legg .mp3-filer i assets/ for å spele musikk.</p>
+    <audio id="radio-audio" preload="none"></audio>
+  </aside>
+
+  <aside class="phone-panel" id="phone-panel" aria-label="Leonida telefon" hidden>
+    <div class="phone-screen">
+      <div class="phone-status">
+        <span>Leonida</span>
+        <span aria-hidden="true">5G &nbsp; 100%</span>
+      </div>
+      <div class="phone-avatar" aria-hidden="true">VI</div>
+      <p class="phone-time" id="phone-time">21:58</p>
+      <h2>Takk for meg</h2>
+      <p class="phone-message">Velkomen til Leonida.</p>
+      <div class="phone-actions" aria-hidden="true">
+        <span>☎</span>
+        <span>✉</span>
+      </div>
+    </div>
+  </aside>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
@@ -236,6 +312,8 @@ Gode funksjonar på nettsida:
           <span class="eyebrow">Lanseringsdato</span>
           <h2 class="platform-title">19. november<br>2026.</h2>
           <p class="platform-note">Opplev Jason og Lucia sin historie i Leonida. Grand Theft Auto VI kjem til PlayStation 5 og Xbox Series X|S.</p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -477,6 +555,99 @@ if (rockstarEl && !reducedMotion) {
       });
       document.addEventListener("click", (event) => {
         if (navLinks.classList.contains("open") && !navbar.contains(event.target)) closeMenu();
+      });
+
+      const radioToggle = document.getElementById("radio-toggle");
+      const radioPanel = document.getElementById("radio-panel");
+      const radioClose = document.getElementById("radio-close");
+      const radioCurrent = document.getElementById("radio-current");
+      const radioStatus = document.getElementById("radio-status");
+      const radioAudio = document.getElementById("radio-audio");
+      const radioPlay = document.getElementById("radio-play");
+      const radioVolume = document.getElementById("radio-volume");
+      const radioStations = document.querySelectorAll(".radio-station");
+
+      const closeRadio = () => {
+        radioPanel.hidden = true;
+        radioToggle.setAttribute("aria-expanded", "false");
+      };
+      radioToggle.addEventListener("click", () => {
+        const isOpen = radioPanel.hidden;
+        radioPanel.hidden = !isOpen;
+        radioToggle.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) radioPanel.querySelector(".radio-station").focus();
+      });
+      radioClose.addEventListener("click", closeRadio);
+
+      const selectStation = (station) => {
+        radioStations.forEach((button) => {
+          const active = button === station;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-checked", String(active));
+        });
+        radioCurrent.textContent = station.dataset.title;
+        radioStatus.textContent = "Klart til avspeling.";
+        radioPlay.disabled = false;
+        radioAudio.pause();
+        radioAudio.src = station.dataset.src;
+        radioAudio.load();
+        radioPlay.innerHTML = '<span aria-hidden="true">▶</span>';
+      };
+      radioStations.forEach((station) => {
+        station.addEventListener("click", () => selectStation(station));
+      });
+      radioPlay.addEventListener("click", () => {
+        if (radioAudio.paused) {
+          radioAudio.play().then(() => {
+            radioPlay.innerHTML = '<span aria-hidden="true">Ⅱ</span>';
+            radioPlay.setAttribute("aria-label", "Pause Radio Leonida");
+            radioStatus.textContent = "Spelar " + radioCurrent.textContent;
+          }).catch(() => {
+            radioStatus.textContent = "Kunne ikkje spele filen. Legg MP3-fila i assets/.";
+          });
+        } else {
+          radioAudio.pause();
+          radioPlay.innerHTML = '<span aria-hidden="true">▶</span>';
+          radioPlay.setAttribute("aria-label", "Spel Radio Leonida");
+        }
+      });
+      radioVolume.addEventListener("input", () => {
+        radioAudio.volume = Number(radioVolume.value);
+      });
+      radioAudio.volume = Number(radioVolume.value);
+      radioAudio.addEventListener("error", () => {
+        radioStatus.textContent = "MP3-fila vart ikkje funnen i assets/.";
+        radioPlay.innerHTML = '<span aria-hidden="true">▶</span>';
+      });
+      radioAudio.addEventListener("ended", () => {
+        radioPlay.innerHTML = '<span aria-hidden="true">▶</span>';
+        radioPlay.setAttribute("aria-label", "Spel Radio Leonida");
+      });
+
+      const phoneToggle = document.getElementById("phone-toggle");
+      const phonePanel = document.getElementById("phone-panel");
+      const phoneTime = document.getElementById("phone-time");
+      const closePhone = () => {
+        phonePanel.hidden = true;
+        phoneToggle.setAttribute("aria-expanded", "false");
+      };
+      phoneToggle.addEventListener("click", () => {
+        const isOpen = phonePanel.hidden;
+        phonePanel.hidden = !isOpen;
+        phoneToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      const updatePhoneTime = () => {
+        phoneTime.textContent = new Intl.DateTimeFormat("nb-NO", {
+          hour: "2-digit",
+          minute: "2-digit"
+        }).format(new Date());
+      };
+      updatePhoneTime();
+      setInterval(updatePhoneTime, 30000);
+
+      document.addEventListener("click", (event) => {
+        if (!radioPanel.hidden && !radioPanel.contains(event.target) && !radioToggle.contains(event.target)) closeRadio();
+        if (!phonePanel.hidden && !phonePanel.contains(event.target) && !phoneToggle.contains(event.target)) closePhone();
       });
 
       const heroArt = document.getElementById("hero-art");
