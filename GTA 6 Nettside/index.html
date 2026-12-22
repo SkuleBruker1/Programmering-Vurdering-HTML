@@ -99,7 +99,7 @@ Denna nettsida var laga for GTA 6 (som no er ute), og bare **må** få ein sekse
       <button class="nav-tool nav-radio-toggle" id="radio-toggle" type="button" aria-label="Opna Radio Leonida" aria-expanded="false" aria-controls="radio-panel">
         <span aria-hidden="true">♪</span>
       </button>
-      <button class="nav-tool nav-phone-toggle" id="phone-toggle" type="button" aria-label="Opna telefonen" aria-expanded="false" aria-controls="phone-panel">
+      <button class="nav-tool nav-tlf-toggle" id="tlf-toggle" type="button" aria-label="Opna telefonen" aria-expanded="false" aria-controls="tlf-panel">
         <span aria-hidden="true">📞</span>
       </button>
     </nav>
@@ -140,17 +140,22 @@ Denna nettsida var laga for GTA 6 (som no er ute), og bare **må** få ein sekse
     <audio id="radio-audio" preload="none"></audio>
   </aside>
 
-  <aside class="phone-panel" id="phone-panel" aria-label="Leonida telefon" hidden>
-    <div class="phone-screen">
-      <div class="phone-status">
-        <span>Yellow Mango</span>
-        <span aria-hidden="true">5G &nbsp; 100%</span>
+  <aside class="tlf-panel" id="tlf-panel" aria-label="Leonida telefon" hidden>
+    <div class="tlf-screen">
+      <div class="tlf-status">
+        <span>🟡<p class="tlf-mango">Mango</p>🟡</span>
+        <span aria-hidden="true">6G &nbsp; 67%</span>
       </div>
-      <div class="phone-avatar" aria-hidden="true">VI</div>
-      <p class="phone-time" id="phone-time">21:58</p>
+      <div class="tlf-pfp" aria-hidden="true">
+        <img src="assets/tlf.jpg" alt="">
+      </div>
+      <p class="tlf-time" id="tlf-time">21:58</p>
       <h2>Takk for meg</h2>
-      <p class="phone-message">TID BRUKT: 30-55 timer.</p>
-      <div class="phone-actions" aria-hidden="true">
+      <p class="tlf-message">
+        <span class="tlf-label">TID BRUKT: <strong class="strong2">↓</strong></span>        
+        <span class="tlf-tid"><p class="tlf-tid">40-55</p><p class="tlf-tid">Timar</p></span>
+      </p>
+      <div class="tlf-actions" aria-hidden="true">
       </div>
     </div>
   </aside>
@@ -610,7 +615,7 @@ if (rockstarEl && !reducedMotion) {
           radioAudio.play().then(() => {
             radioPlay.innerHTML = '<span aria-hidden="true">Ⅱ</span>';
             radioPlay.setAttribute("aria-label", "Pause Radio Leonida");
-            radioStatus.textContent = "Spelar " + radioCurrent.textContent;
+            radioStatus.textContent = "Spelar " + radioCurrent.textContent + "Kan være litt hakkete..";
           }).catch(() => {
             radioStatus.textContent = "Glømte faktisk å legga inn i ./assets/radio/(kanal)/...";
           });
@@ -638,30 +643,30 @@ if (rockstarEl && !reducedMotion) {
         });
       });
 
-      const phoneToggle = document.getElementById("phone-toggle");
-      const phonePanel = document.getElementById("phone-panel");
-      const phoneTime = document.getElementById("phone-time");
-      const closePhone = () => {
-        phonePanel.hidden = true;
-        phoneToggle.setAttribute("aria-expanded", "false");
+      const tlfToggle = document.getElementById("tlf-toggle");
+      const tlfPanel = document.getElementById("tlf-panel");
+      const tlfTime = document.getElementById("tlf-time");
+      const closetlf = () => {
+        tlfPanel.hidden = true;
+        tlfToggle.setAttribute("aria-expanded", "false");
       };
-      phoneToggle.addEventListener("click", () => {
-        const isOpen = phonePanel.hidden;
-        phonePanel.hidden = !isOpen;
-        phoneToggle.setAttribute("aria-expanded", String(isOpen));
+      tlfToggle.addEventListener("click", () => {
+        const isOpen = tlfPanel.hidden;
+        tlfPanel.hidden = !isOpen;
+        tlfToggle.setAttribute("aria-expanded", String(isOpen));
       });
-      const updatePhoneTime = () => {
-        phoneTime.textContent = new Intl.DateTimeFormat("nb-NO", {
+      const updatetlfTime = () => {
+        tlfTime.textContent = new Intl.DateTimeFormat("nb-NO", {
           hour: "2-digit",
           minute: "2-digit"
         }).format(new Date());
       };
-      updatePhoneTime();
-      setInterval(updatePhoneTime, 30000);
+      updatetlfTime();
+      setInterval(updatetlfTime, 30000);
 
       document.addEventListener("click", (event) => {
         if (!radioPanel.hidden && !radioPanel.contains(event.target) && !radioToggle.contains(event.target)) closeRadio();
-        if (!phonePanel.hidden && !phonePanel.contains(event.target) && !phoneToggle.contains(event.target)) closePhone();
+        if (!tlfPanel.hidden && !tlfPanel.contains(event.target) && !tlfToggle.contains(event.target)) closetlf();
       });
 
       const heroArt = document.getElementById("hero-art");

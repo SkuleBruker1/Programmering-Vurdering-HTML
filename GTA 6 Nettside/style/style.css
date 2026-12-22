@@ -8,6 +8,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Tid-Font";
+  src: url("../font/tid.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 .GTA-Font {
   font-family: "GTA-Font", Impact, sans-serif !important;
   font-size: 16px !important;
@@ -419,22 +427,34 @@ button {
   background: var(--mango);
   transform: translateY(-2px);
 }
+.tlf-status > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.tlf-mango {
+  margin: 0;
+  color: var(--mango);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.06px;
+}
 .nav-radio-toggle span {
   font-family: var(--serif);
   font-size: 17px;
 }
-.nav-phone-toggle span {
+.nav-tlf-toggle span {
   font-size: 14px;
   transform: rotate(-12deg);
 }
 .radio-panel,
-.phone-panel {
+.tlf-panel {
   position: fixed;
   z-index: 220;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
 }
 .radio-panel[hidden],
-.phone-panel[hidden] {
+.tlf-panel[hidden] {
   display: none;
 }
 .radio-panel {
@@ -553,7 +573,7 @@ button {
   font-size: 10px;
   line-height: 1.5;
 }
-.phone-panel {
+.tlf-panel {
   right: 28px;
   bottom: 28px;
   width: 220px;
@@ -562,10 +582,10 @@ button {
   border: 2px solid #4b4147;
   border-radius: 29px;
   background: #08070a;
-  animation: phone-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tlf-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
   transform-origin: bottom right;
 }
-.phone-panel::before {
+.tlf-panel::before {
   position: absolute;
   z-index: 2;
   top: 7px;
@@ -577,57 +597,113 @@ button {
   content: "";
   transform: translateX(-50%);
 }
-.phone-screen {
+.tlf-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   position: relative;
   height: 100%;
   overflow: hidden;
   border-radius: 21px;
   color: var(--paper);
   background:
-    radial-gradient(circle at 50% 29%, rgba(243, 202, 105, 0.28), transparent 24%),
-    linear-gradient(160deg, #6d3a50 0%, #a64f58 48%, #305c63 100%);
+    radial-gradient(ellipse at 78% 8%, rgba(255, 180, 177, 0.72), transparent 28%),
+    radial-gradient(ellipse at 18% 82%, rgba(255, 78, 166, 0.58), transparent 34%),
+    radial-gradient(ellipse at 90% 64%, rgba(0, 218, 255, 0.42), transparent 38%),
+    linear-gradient(155deg, #9d3e98 0%, #3c7eb6 48%, #12a4c4 72%, #092f64 100%);
   text-align: center;
+  isolation: isolate;
 }
-.phone-status {
+.tlf-screen::before {
+  position: absolute;
+  z-index: -1;
+  right: -70px;
+  bottom: -24px;
+  width: 210px;
+  height: 330px;
+  border: 5px solid rgba(95, 236, 255, 0.68);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 55% 0 0 70%;
+  box-shadow:
+    -8px -2px 18px rgba(0, 213, 255, 0.42),
+    inset 6px 8px 15px rgba(0, 92, 184, 0.24);
+  content: "";
+  transform: rotate(-18deg);
+}
+.tlf-screen::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(145deg, transparent 0 48%, rgba(255, 209, 176, 0.24) 49%, transparent 58%),
+    radial-gradient(circle at 50% 32%, rgba(255, 218, 230, 0.18), transparent 18%);
+  content: "";
+}
+.tlf-status {
   display: flex;
+  width: 100%;
+  align-items: center;
   justify-content: space-between;
   padding: 12px 12px 0;
-  font-size: 6px;
+  font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.phone-avatar {
-  display: grid;
+.tlf-pfp {
   width: 64px;
   height: 64px;
   margin: 62px auto 10px;
-  place-items: center;
+  overflow: hidden;
   border: 2px solid var(--paper);
   border-radius: 50%;
-  font-family: var(--display);
-  font-size: 24px;
-  box-shadow: 0 10px 24px rgba(23, 19, 24, 0.35);
+  box-shadow: 0 10px 24px rgba(21, 132, 155, 0.35);
 }
-.phone-time {
+.tlf-pfp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.tlf-time {
   margin: 0;
   font-size: 10px;
   letter-spacing: 0.14em;
 }
-.phone-screen h2 {
+.tlf-screen h2 {
   margin: 7px 12px 3px;
   font-family: var(--display);
   font-size: 24px;
   font-weight: 400;
   text-transform: uppercase;
 }
-.phone-message {
-  margin: 0;
+.tlf-message {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0 10px;
+  text-align: center;
+}
+.tlf-label {
   font-family: var(--serif);
   font-size: 12px;
   font-style: italic;
+  line-height: 1;
 }
-.phone-actions {
+.tlf-tid {
+  font-family: "Tid-Font", var(--serif);
+  font-size: 10px;
+  font-style: normal;
+  line-height: 1.1;
+  letter-spacing: 0;
+  font-weight: 250;
+}
+.tlf-actions {
   position: absolute;
   right: 0;
   bottom: 18px;
@@ -641,7 +717,7 @@ button {
   from { opacity: 0; transform: translateY(-8px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-@keyframes phone-in {
+@keyframes tlf-in {
   from { opacity: 0; transform: translateY(28px) scale(0.92) rotate(3deg); }
   to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
 }
@@ -1463,7 +1539,11 @@ footer {
   font-family: var(--display);
   font-size: 15px;
 }
-
+.strong2 {
+  font-weight: 600;
+  font-family: var(--display);
+  font-size: 20px;
+}
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -1751,7 +1831,7 @@ footer {
     top: 78px;
     right: 16px;
   }
-  .phone-panel {
+  .tlf-panel {
     right: 16px;
     bottom: 16px;
   }
