@@ -31,4 +31,5 @@ Denna nettsida var laga for GTA 6 (som no er ute), og bare **må** få ein sekse
 - Fungerende video spiller (Lærte det frå ein tut tidligare)
 - Youtube spilling i nettsiden (For trailerene, funket før, men slutter å funke. Om det funker på deg er det bra.)
 - Hengende Cyberleek(**Han som hacket rockstar og stjal spelet deiras**) karakter trykker du på "GTA" knappen på topp-baren, venstre hjørne (til venstre for: "GTA <span>VI</span>"/"$\color{black}{\textsf{GTA}}$ $\color{red}{\textsf{VI}}$")
-- 
+- Litt fungerande radio.. (har brukt litt KI for å forstå meire korleis eg skal få den til å funke.)
+- Telefon, medium bra design, ingen funktionalitet.

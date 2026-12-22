@@ -592,9 +592,9 @@ button {
   display: flex;
   justify-content: space-between;
   padding: 12px 12px 0;
-  font-size: 7px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-size: 6px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .phone-avatar {

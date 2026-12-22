@@ -100,7 +100,7 @@ Denna nettsida var laga for GTA 6 (som no er ute), og bare **må** få ein sekse
         <span aria-hidden="true">♪</span>
       </button>
       <button class="nav-tool nav-phone-toggle" id="phone-toggle" type="button" aria-label="Opna telefonen" aria-expanded="false" aria-controls="phone-panel">
-        <span aria-hidden="true">☎</span>
+        <span aria-hidden="true">📞</span>
       </button>
     </nav>
   </header>
@@ -114,17 +114,17 @@ Denna nettsida var laga for GTA 6 (som no er ute), og bare **må** få ein sekse
       <button class="radio-close" id="radio-close" type="button" aria-label="Lukk radioen">×</button>
     </div>
     <div class="radio-stations" role="radiogroup" aria-label="Radiostasjonar">
-      <button class="radio-station active" type="button" role="radio" aria-checked="true" data-title="Emotion" data-src="assets/radio/emotion/(sanger(det er 2)).mp3">
+      <button class="radio-station active" type="button" role="radio" aria-checked="true" data-title="Emotion" data-songs="assets/radio/emotion/one-more-light.mp3,assets/radio/emotion/drag-path.mp3">
         <span>01</span>
-        <strong>Vice FM</strong>
+        <strong>Emotion</strong>
       </button>
-      <button class="radio-station" type="button" role="radio" aria-checked="false" data-title="V-Rock" data-src="assets/radio/v-rock/(sanger(det er 2)).mp3">
+      <button class="radio-station" type="button" role="radio" aria-checked="false" data-title="V-Rock" data-songs="assets/radio/v-rock/in-the-end.mp3,assets/radio/v-rock/money-for-nothing.mp3">
         <span>02</span>
-        <strong>Keys 96.2</strong>
+        <strong>V-Rock</strong>
       </button>
-      <button class="radio-station" type="button" role="radio" aria-checked="false" data-title="Vice City FM" data-src="assets/radio/v-c-fm/(sanger(det er 2)).mp3">
+      <button class="radio-station" type="button" role="radio" aria-checked="false" data-title="Vice City FM" data-songs="assets/radio/v-c-fm/burn-this-shit-down.mp3,assets/radio/v-c-fm/flower-in-a-hurricane.mp3">
         <span>03</span>
-        <strong>Leonida Nights</strong>
+        <strong>Vice City FM</strong>
       </button>
     </div>
     <div class="radio-controls">
@@ -136,23 +136,21 @@ Denna nettsida var laga for GTA 6 (som no er ute), og bare **må** få ein sekse
         <input id="radio-volume" type="range" min="0" max="1" step="0.05" value="0.7">
       </div>
     </div>
-    <p class="radio-status" id="radio-status" aria-live="polite">Legg .mp3-filer i assets/ for å spele musikk.</p>
+    <p class="radio-status" id="radio-status" aria-live="polite">Vel ein stasjon for å høyre på radioen.</p>
     <audio id="radio-audio" preload="none"></audio>
   </aside>
 
   <aside class="phone-panel" id="phone-panel" aria-label="Leonida telefon" hidden>
     <div class="phone-screen">
       <div class="phone-status">
-        <span>Leonida</span>
+        <span>Yellow Mango</span>
         <span aria-hidden="true">5G &nbsp; 100%</span>
       </div>
       <div class="phone-avatar" aria-hidden="true">VI</div>
       <p class="phone-time" id="phone-time">21:58</p>
       <h2>Takk for meg</h2>
-      <p class="phone-message">Velkomen til Leonida.</p>
+      <p class="phone-message">TID BRUKT: 30-55 timer.</p>
       <div class="phone-actions" aria-hidden="true">
-        <span>☎</span>
-        <span>✉</span>
       </div>
     </div>
   </aside>
@@ -566,6 +564,16 @@ if (rockstarEl && !reducedMotion) {
       const radioPlay = document.getElementById("radio-play");
       const radioVolume = document.getElementById("radio-volume");
       const radioStations = document.querySelectorAll(".radio-station");
+      let currentStation = null;
+      let currentSong = null;
+
+      const chooseRandomSong = (station) => {
+        const songs = station.dataset.songs.split(",");
+        const availableSongs = songs.filter((song) => song !== currentSong);
+        currentSong = availableSongs[Math.floor(Math.random() * availableSongs.length)];
+        currentStation = station;
+        return currentSong;
+      };
 
       const closeRadio = () => {
         radioPanel.hidden = true;
@@ -589,9 +597,10 @@ if (rockstarEl && !reducedMotion) {
         radioStatus.textContent = "Klart til avspeling.";
         radioPlay.disabled = false;
         radioAudio.pause();
-        radioAudio.src = station.dataset.src;
+        radioAudio.src = chooseRandomSong(station);
         radioAudio.load();
         radioPlay.innerHTML = '<span aria-hidden="true">▶</span>';
+        radioPlay.setAttribute("aria-label", "Spel Radio Leonida");
       };
       radioStations.forEach((station) => {
         station.addEventListener("click", () => selectStation(station));
@@ -603,7 +612,7 @@ if (rockstarEl && !reducedMotion) {
             radioPlay.setAttribute("aria-label", "Pause Radio Leonida");
             radioStatus.textContent = "Spelar " + radioCurrent.textContent;
           }).catch(() => {
-            radioStatus.textContent = "Kunne ikkje spele filen. Legg MP3-fila i assets/.";
+            radioStatus.textContent = "Glømte faktisk å legga inn i ./assets/radio/(kanal)/...";
           });
         } else {
           radioAudio.pause();
@@ -616,12 +625,17 @@ if (rockstarEl && !reducedMotion) {
       });
       radioAudio.volume = Number(radioVolume.value);
       radioAudio.addEventListener("error", () => {
-        radioStatus.textContent = "MP3-fila vart ikkje funnen i assets/.";
+        radioStatus.textContent = "Endo ikkje lugget MP3 i assets/radio/(kanal)/...";
         radioPlay.innerHTML = '<span aria-hidden="true">▶</span>';
       });
       radioAudio.addEventListener("ended", () => {
-        radioPlay.innerHTML = '<span aria-hidden="true">▶</span>';
-        radioPlay.setAttribute("aria-label", "Spel Radio Leonida");
+        if (!currentStation) return;
+        radioAudio.src = chooseRandomSong(currentStation);
+        radioAudio.play().catch(() => {
+          radioPlay.innerHTML = '<span aria-hidden="true">▶</span>';
+          radioPlay.setAttribute("aria-label", "Spel Radio Leonida");
+          radioStatus.textContent = "Kunne ikkje spele neste song.";
+        });
       });
 
       const phoneToggle = document.getElementById("phone-toggle");
